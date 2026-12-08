@@ -2,13 +2,17 @@
 
 Simulador para consultores da ELLO (energia por assinatura / geração compartilhada), no mesmo modelo usado pelos consultores da ELLO. A pessoa escolhe estado e distribuidora, informa o valor médio da conta e vê a economia por mês, no ano e em 5 anos. Depois manda a simulação pronta para o seu WhatsApp ou vai direto para o seu link de indicação.
 
-São só arquivos estáticos (HTML + JS): não há servidor, banco de dados nem custo de hospedagem.
+São arquivos estáticos (HTML + JS), sem custo de hospedagem. O portal de documentos usa um banco de dados gratuito (Supabase), opcional.
 
 | Arquivo | Para que serve |
 |---|---|
 | `config.js` | **O único arquivo que você edita**: seus dados, fornecedores, links de indicação e tabela de descontos |
 | `index.html` | O simulador |
 | `cadastro.html` | Cadastro do desconto + análise de valores a receber (abre em `/cadastro` e `/valores`); envia tudo para o seu WhatsApp |
+| `enviar.html` | **Portal do cliente** (`/enviar`): o cliente anexa a conta de luz e o documento com foto, sem lotar o seu WhatsApp |
+| `painel.html` | **Seu painel** (`/painel`): clientes, status na ELLO, comissão a receber e recebida, planilha |
+| `portal.js` | Guarda clientes e arquivos (modo teste ou Supabase); não precisa editar |
+| `supabase.sql` | Cria o banco de dados e a pasta privada de documentos no Supabase |
 | `vercel.json` | Faz os links curtos (`/rj/gp`, `/rj/light/450/ind`) funcionarem na Vercel |
 | `GUIA.md` | **Plano completo:** comissões da ELLO, datas de pagamento, custos, comparação e passo a passo |
 
@@ -49,7 +53,34 @@ O final do link diz de onde o cliente veio. Esse canal aparece na mensagem que c
 
 O botão "Enviar para alguém" gera um link `.../ind` (indicação) com a simulação da pessoa.
 
-## 4. Como o cálculo é feito
+## 4. Portal de documentos e painel
+
+**Como funciona**
+1. O cliente simula e clica em "Quero aderir". Isso abre `/enviar` com os dados da simulação já preenchidos.
+2. Ele anexa de 1 a 3 contas de luz e o documento com foto (e o CNPJ, se for empresa) e confirma a autorização de uso dos dados (LGPD).
+3. O cliente aparece no seu `/painel` como **Documentos recebidos**.
+4. Você cadastra o cliente no painel da ELLO: o botão **Copiar dados** e os links dos arquivos ajudam. Depois muda o status para **Enviado à ELLO**, **Em análise** e **Aprovado**.
+5. Depois de cadastrar na ELLO, clique em **Apagar documentos**. Os dados do cliente continuam no painel.
+
+Cliente que mandou tudo pelo WhatsApp: no painel, clique em **+ Cliente do WhatsApp** e anexe os arquivos.
+
+**Modo teste:** enquanto o Supabase não estiver configurado, tudo fica salvo só no navegador. Serve para testar, não para divulgar, porque você não veria os documentos dos clientes.
+
+**Ativar de verdade (grátis, cerca de 15 minutos)**
+1. Crie uma conta em supabase.com e clique em **New project**. Escolha a região São Paulo e guarde a senha do banco.
+2. Abra **SQL Editor → New query**. Cole o conteúdo de `supabase.sql`, troque `SEU-EMAIL@exemplo.com` pelo seu e-mail e clique em **Run**.
+3. Abra **Authentication → Users → Add user → Create new user**. Use o mesmo e-mail e uma senha forte, com **Auto Confirm User** marcado.
+4. Abra **Authentication → Sign In / Providers** e desligue **Allow new users to sign up**. Assim só você entra no painel.
+5. Abra **Project Settings → API**. Copie a **Project URL** e a chave **anon public** (ou **publishable**) para `portal.supabaseUrl` e `portal.supabaseAnonKey` no `config.js`.
+6. Publique. Entre em `seusite.vercel.app/painel` com o e-mail e a senha do passo 3.
+
+Segurança:
+- A chave anon pode ficar no site. As regras do banco deixam o visitante apenas **enviar**: ele não lê, não altera e não apaga nada.
+- Só o e-mail cadastrado em `consultores` vê os clientes e abre os arquivos.
+- Os arquivos ficam numa pasta privada e abrem por links que expiram em 10 minutos.
+- Nunca coloque a chave `service_role` no site.
+
+## 5. Como o cálculo é feito
 
 ```
 economia por mês   = valor médio da conta × % de desconto

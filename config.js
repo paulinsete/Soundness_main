@@ -40,6 +40,21 @@ window.CONFIG = {
   mostrarSejaConsultor: true,     // seção "Seja Consultor"
   mostrarMercadoLivre: true,      // aviso para empresas com conta a partir de R$ 10 mil
 
+  // ---------- Portal de documentos (/enviar) e seu painel (/painel) ----------
+  // Enquanto estes dois campos estiverem vazios, o portal funciona em MODO TESTE
+  // (tudo fica salvo só no navegador). Para usar de verdade, crie um projeto
+  // grátis em supabase.com e siga o README (seção "Portal de documentos").
+  portal: {
+    ativo: true,           // true: "Quero aderir" leva o cliente para /enviar (anexar documentos no site)
+    supabaseUrl: '',       // ex.: 'https://abcdefgh.supabase.co'  (Project Settings → API)
+    supabaseAnonKey: '',   // chave "anon public" ou "publishable" (essa pode ficar no site; nunca use a service_role)
+  },
+
+  // Estimativa de comissão no painel (o valor real aparece no painel da ELLO)
+  //  porKwh: R$ 0,75 por kWh × ~40% × fator 1 da usina ≈ R$ 0,30 por kWh
+  //  tarifaMedia: R$ por kWh, para estimar o consumo quando só há o valor da conta
+  comissao: { porKwh: 0.30, tarifaMedia: 1.00 },
+
   // ---------- Fornecedor ----------
   fornecedores: {
     ello: { nome: 'ELLO', link: '' },  // deixe link vazio: o botão de cadastro usa a página /cadastro (igual ao modelo original)

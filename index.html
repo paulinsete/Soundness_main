@@ -19,6 +19,7 @@
   --r:18px;--sh:0 18px 40px -24px rgba(13,59,58,.45);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
@@ -528,7 +529,7 @@ function calc(){
   const lk=o.forn&&F[o.forn]&&F[o.forn].link;
   const cad=$('cad');
   if(lk){cad.href=lk;cad.target='_blank';cad.rel='noopener'}
-  else{const qs=new URLSearchParams({uf:st.uf,dist:o.dist});if(fn)qs.set('forn',fn);if(fat)qs.set('valor',String(fat));if(emp)qs.set('perfil','empresa');if(origemCod)qs.set('o',origemCod);cad.href='/cadastro?'+qs;cad.removeAttribute('target')}
+  else{const qs=new URLSearchParams({uf:st.uf,dist:o.dist});if(fn)qs.set('forn',fn);if(fat)qs.set('valor',String(fat));if(emp)qs.set('perfil','empresa');if(origemCod)qs.set('o',origemCod);cad.href=((C.portal&&C.portal.ativo)?'/enviar?':'/cadastro?')+qs;cad.removeAttribute('target')}
   window.__share=shareURL(o,fat,emp);
 
   // progresso

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do consultor</title>
+<meta name="theme-color" content="#0d3b3a">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3b3a'/%3E%3Cpath d='M36 8 16 36h14l-4 20 22-30H34z' fill='%23f5c84c'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#10201f;--muted:#55706d;--line:#dfe8e6;--bg:#f4f8f7;--brand:#0d3b3a;--brand2:#13615d;--accent:#f5c84c;--ok:#16794c;--bad:#b42318;--warn:#a15c00}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.test{background:#fff4d6;color:#6b4e00;font-size:14px;text-align:center;padding:8px 16px;font-weight:600}
+header{background:var(--brand);color:#fff;padding:14px 0}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1}
+header h1 small{display:block;font-weight:400;opacity:.8;font-size:13px}
+header a,header button{color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:10px;padding:8px 12px;font-size:14px;text-decoration:none;cursor:pointer}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff;font-size:14px;text-decoration:none;display:inline-block}
+.btn.y{background:var(--accent);color:var(--brand)}
+.btn.l{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.g{background:#25d366;color:#fff}
+.btn.r{background:#fff;color:var(--bad);border:1.5px solid #f1c9c5}
+.btn[disabled]{opacity:.55;cursor:wait}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 8px 22px -18px rgba(13,59,58,.5)}
+.kpi b{display:block;font-size:24px;letter-spacing:-.02em}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.hl{background:var(--brand);color:#fff}.kpi.hl span{color:#cfe5e1}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools input{flex:1;min-width:200px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.lead{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 8px 22px -18px rgba(13,59,58,.5);border-left:5px solid var(--line)}
+.lead .top{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.lead h3{margin:0;font-size:17px}
+.lead .meta{color:var(--muted);font-size:13px}
+.lead .who{flex:1;min-width:220px}
+.st{padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;background:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--brand2);margin-right:4px}
+.next{font-size:13px;margin-top:4px;color:var(--brand2);font-weight:600}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.docs{list-style:none;padding:0;margin:0}
+.docs li{display:flex;gap:8px;align-items:center;font-size:14px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.docs li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.docs li small{color:var(--muted)}
+.docs a{color:var(--brand2);font-weight:700;cursor:pointer}
+.warn{color:var(--warn);font-size:13px;margin-top:6px}
+.muted{color:var(--muted);font-size:13px}
+label.sm{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.com{display:flex;gap:8px;align-items:center}
+.com input{width:120px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px}
+textarea{width:100%;min-height:54px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;resize:vertical;margin-top:8px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+details{margin-top:8px;font-size:13px}
+details ul{margin:6px 0;padding-left:18px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px;background:#fff;border-radius:14px}
+#login{max-width:380px;margin:60px auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 18px 40px -24px rgba(13,59,58,.45)}
+#login h2{margin-top:0}
+.f{margin-bottom:12px}
+.f label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.f input,.f select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 24px);box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(16,32,31,.5)}
+dialog form{padding:22px}
+dialog h2{margin:0 0 12px}
+.err{color:var(--bad);font-size:14px;min-height:1px;margin:6px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.help{background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:14px}
+.help summary{font-weight:700;cursor:pointer}
+.help ol{margin:8px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<div class="test" id="test" hidden>Modo de teste: clientes e arquivos ficam salvos só neste navegador. Configure o Supabase em config.js para usar de verdade.</div>
+<header><div class="wrap">
+  <h1>Painel do consultor<small id="hNome"></small></h1>
+  <a href="/" target="_blank">Simulador</a>
+  <a href="https://ellobr.com" target="_blank" rel="noopener">Painel ELLO ↗</a>
+  <button id="sair" hidden>Sair</button>
+</div></header>
+
+<section id="login" hidden>
+  <h2>Entrar</h2>
+  <p class="muted">Use o e-mail e a senha que você criou no Supabase (Authentication → Users).</p>
+  <form id="fLogin">
+    <div class="f"><label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="username" required></div>
+    <div class="f"><label for="lSenha">Senha</label><input id="lSenha" type="password" autocomplete="current-password" required></div>
+    <div class="err" id="lErr"></div>
+    <button class="btn y" style="width:100%">Entrar</button>
+  </form>
+</section>
+
+<main class="wrap" id="app" hidden>
+  <div class="kpis">
+    <div class="kpi"><b id="kNovo">0</b><span>Para cadastrar na ELLO</span></div>
+    <div class="kpi"><b id="kAnd">0</b><span>Em andamento na ELLO</span></div>
+    <div class="kpi"><b id="kAprov">0</b><span>Aprovados</span></div>
+    <div class="kpi hl"><b id="kReceber">R$ 0</b><span>Comissão a receber</span></div>
+    <div class="kpi"><b id="kPago">R$ 0</b><span>Comissão recebida</span></div>
+  </div>
+
+  <details class="help"><summary>Como usar (passo a passo)</summary>
+    <ol>
+      <li>Mande para o cliente o link <b id="hLink"></b>. Ele anexa a conta e o documento, e o cliente aparece aqui em <b>Documentos recebidos</b>.</li>
+      <li>Cliente que mandou tudo pelo WhatsApp? Clique em <b>+ Cliente do WhatsApp</b> e anexe os arquivos que ele mandou.</li>
+      <li>Abra o painel da ELLO, cadastre o cliente (use <b>Copiar dados</b> e baixe os arquivos aqui) e mude o status para <b>Enviado à ELLO</b>.</li>
+      <li>Acompanhe no painel da ELLO e atualize aqui: <b>Em análise</b> → <b>Aprovado</b>. No aprovado, a comissão está garantida e cai entre os dias 25 e 30 do mês seguinte.</li>
+      <li>Depois de cadastrar na ELLO, clique em <b>Apagar documentos</b> (LGPD). Os dados do cliente continuam aqui.</li>
+    </ol>
+  </details>
+
+  <div class="tools">
+    <input id="busca" type="search" placeholder="Buscar por nome, telefone, e-mail ou distribuidora">
+    <button class="btn y" id="bNovo">+ Cliente do WhatsApp</button>
+    <button class="btn l" id="bLink">Copiar link para clientes</button>
+    <button class="btn l" id="bCsv">Exportar planilha</button>
+    <button class="btn l" id="bAtual" title="Atualizar">↻</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div id="lista"></div>
+</main>
+
+<dialog id="dNovo">
+  <form id="fNovo" method="dialog" novalidate>
+    <h2>Cliente que veio pelo WhatsApp</h2>
+    <div class="f"><label for="nNome">Nome do titular / razão social *</label><input id="nNome" maxlength="150"></div>
+    <div class="row">
+      <div class="f"><label for="nCel">WhatsApp</label><input id="nCel" type="tel" placeholder="(21) 99999-9999"></div>
+      <div class="f"><label for="nEmail">E-mail</label><input id="nEmail" type="email"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="nTipo">Tipo</label><select id="nTipo"><option value="casa">Casa</option><option value="empresa">Empresa</option></select></div>
+      <div class="f"><label for="nCanal">Veio por</label><select id="nCanal"><option value="wa">WhatsApp</option><option value="ind">Indicação</option><option value="rua">Rua / porta a porta</option><option value="ig">Instagram</option><option value="outro">Outro</option></select></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="nUf">Estado</label><select id="nUf"></select></div>
+      <div class="f"><label for="nDist">Distribuidora</label><select id="nDist"></select></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="nValor">Conta média (R$)</label><input id="nValor" inputmode="decimal"></div>
+      <div class="f"><label for="nKwh">Consumo médio (kWh)</label><input id="nKwh" inputmode="numeric"></div>
+    </div>
+    <div class="f"><label for="nFat">Contas de luz</label><input id="nFat" type="file" accept="application/pdf,image/*" multiple></div>
+    <div class="f"><label for="nDoc">Documento com foto (e da empresa, se for o caso)</label><input id="nDoc" type="file" accept="application/pdf,image/*" multiple></div>
+    <label style="display:flex;gap:8px;font-size:14px;margin:6px 0"><input type="checkbox" id="nLgpd"> O cliente autorizou o uso dos dados para o cadastro (LGPD)</label>
+    <div class="err" id="nErr"></div>
+    <div class="acts"><button class="btn y" id="nSalvar" value="ok">Salvar cliente</button><button class="btn l" value="cancel" formnovalidate id="nCancel">Cancelar</button></div>
+  </form>
+</dialog>
+
+<input type="file" id="anexo" accept="application/pdf,image/*" multiple hidden>
+<div class="toast" id="toast"></div>
+
+<script src="/config.js"></script>
+<script src="/portal.js"></script>
+<script>
+(function(){
+const C=window.CONFIG||{},K=C.consultor||{},$=id=>document.getElementById(id);
+const CM=Object.assign({porKwh:0.30,tarifaMedia:1.00},C.comissao||{});
+const ST=Object.fromEntries(Portal.STATUS.map(s=>[s[0],{nome:s[1],dica:s[2]}]));
+const COR={novo:'#f5c84c',enviado:'#5b8def',analise:'#5b8def',pendencia:'#e07b00',aprovado:'#16794c',pago:'#0d3b3a',reprovado:'#b42318',cancelado:'#9aa9a7'};
+const CANAL={site:'Site',gp:'Grupo WhatsApp',wa:'WhatsApp',st:'Status',ig:'Instagram',fb:'Facebook',tk:'TikTok',yt:'YouTube',gg:'Google',qr:'QR Code',cv:'Cartão',ind:'Indicação',rua:'Rua',outro:'Outro'};
+const CAT={fatura:'Conta de luz',documento:'Documento',empresa:'Empresa',outros:'Outro'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const brl0=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const num=s=>{s=String(s==null?'':s).replace(/[^\d,.]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)||0};
+const data=iso=>iso?new Date(iso).toLocaleDateString('pt-BR'):'';
+const dias=iso=>Math.floor((Date.now()-new Date(iso))/864e5);
+const fone=d=>{d=String(d||'').replace(/\D/g,'').replace(/^55/,'');return d.length>=10?`(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}`:d};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+let todos=[],filtro='todos';
+
+// comissão: valor real digitado, ou estimativa (kWh × R$/kWh)
+const kwhDe=c=>num(c.kwh)||(num(c.valor_conta)?num(c.valor_conta)/CM.tarifaMedia:0);
+const estimativa=c=>Math.round(kwhDe(c)*CM.porKwh*100)/100;
+const comissaoDe=c=>c.comissao!=null&&c.comissao!==''?num(c.comissao):estimativa(c);
+const quando=(c,st)=>{const h=(c.historico||[]).filter(x=>x.status===st).pop();return h&&h.em};
+function previsao(c){const em=quando(c,'aprovado');if(!em)return'';const d=new Date(em);const m=new Date(d.getFullYear(),d.getMonth()+1,1);return`entre 25 e 30/${MESES[m.getMonth()]}`}
+
+// ---------- login ----------
+if(Portal.modo==='teste')$('test').hidden=false;
+$('hNome').textContent=[K.nome!=='Seu Nome'&&K.nome,K.codigoEllo&&!/0{6}$/.test(K.codigoEllo)&&K.codigoEllo].filter(Boolean).join(' · ');
+const linkCli=(C.site&&!/sua-calculadora/.test(C.site)?C.site.replace(/\/+$/,''):location.origin)+'/enviar';
+$('hLink').textContent=linkCli;
+function tela(){const ok=Portal.logado();$('login').hidden=ok;$('app').hidden=!ok;$('sair').hidden=!(ok&&Portal.modo==='supabase');if(ok)carregar()}
+function precisaLogin(e){if(e&&e.message==='LOGIN'){Portal.sair();tela();return true}return false}
+$('fLogin').onsubmit=async e=>{e.preventDefault();$('lErr').textContent='';
+  try{await Portal.entrar($('lEmail').value.trim(),$('lSenha').value);tela()}catch(err){$('lErr').textContent=err.message}};
+$('sair').onclick=()=>{Portal.sair();tela()};
+
+// ---------- carregar e desenhar ----------
+async function carregar(){
+  try{todos=await Portal.listar()||[];desenhar()}
+  catch(e){if(!precisaLogin(e)){$('lista').innerHTML=`<div class="empty">Não consegui carregar os clientes: ${esc(e.message)}<br>Confira a configuração do Supabase (veja o README).</div>`}}
+}
+function grupo(s){return s==='novo'?'novo':['enviado','analise','pendencia'].includes(s)?'andamento':['aprovado','pago'].includes(s)?'aprovados':'encerrados'}
+function desenhar(){
+  const n=s=>todos.filter(c=>c.status===s);
+  $('kNovo').textContent=n('novo').length;
+  $('kAnd').textContent=todos.filter(c=>grupo(c.status)==='andamento').length;
+  $('kAprov').textContent=todos.filter(c=>grupo(c.status)==='aprovados').length;
+  $('kReceber').textContent=brl0(n('aprovado').reduce((t,c)=>t+comissaoDe(c),0));
+  $('kPago').textContent=brl0(n('pago').reduce((t,c)=>t+comissaoDe(c),0));
+  const F=[['todos','Todos',todos.length],['novo','Para cadastrar',n('novo').length],['andamento','Em andamento',$('kAnd').textContent],['aprovados','Aprovados',$('kAprov').textContent],['encerrados','Reprovados/cancelados',todos.filter(c=>grupo(c.status)==='encerrados').length]];
+  $('chips').innerHTML=F.map(f=>`<button data-f="${f[0]}" aria-pressed="${filtro===f[0]}">${f[1]} (${f[2]})</button>`).join('');
+  const b=$('busca').value.trim().toLowerCase(),bd=b.replace(/\D/g,'');
+  const lista=todos.filter(c=>(filtro==='todos'||grupo(c.status)===filtro||c.status===filtro)&&(!b||[c.nome,c.email,c.distribuidora,c.uf].join(' ').toLowerCase().includes(b)||(bd.length>=3&&String(c.celular||'').includes(bd))));
+  $('lista').innerHTML=lista.length?lista.map(card).join(''):`<div class="empty">${todos.length?'Nenhum cliente neste filtro.':'Nenhum cliente ainda. Mande o link <b>'+esc(linkCli)+'</b> para os seus clientes ou cadastre um que veio pelo WhatsApp.'}</div>`;
+}
+function card(c){
+  const s=ST[c.status]||{nome:c.status,dica:''},docs=c.docs||[],est=estimativa(c),temCom=c.comissao!=null&&c.comissao!=='';
+  const opts=Portal.STATUS.map(x=>`<option value="${x[0]}"${x[0]===c.status?' selected':''}>${esc(x[1])}</option>`).join('');
+  const docsH=docs.length?`<ul class="docs">${docs.map((d,i)=>`<li><span title="${esc(d.nome)}">${esc(CAT[d.cat]||d.cat)}: ${esc(d.nome)}</span><small>${d.tam?Math.max(1,Math.round(d.tam/1024))+' KB':''}</small><a data-a="abrir" data-i="${i}">abrir</a></li>`).join('')}</ul>`
+    :`<p class="muted">${c.docs_apagados_em?'Documentos apagados em '+data(c.docs_apagados_em)+' (LGPD).':'Nenhum documento anexado.'}</p>`;
+  const velho=docs.length&&['enviado','analise','aprovado','pago'].includes(c.status)?`<div class="warn">Já está na ELLO: apague os documentos daqui (LGPD).</div>`:docs.length&&dias(c.criado_em)>30?`<div class="warn">Documentos guardados há ${dias(c.criado_em)} dias.</div>`:'';
+  const prev=c.status==='aprovado'?`<div class="next">Pagamento previsto ${previsao(c)}</div>`:c.status==='pago'&&quando(c,'pago')?`<div class="next">Recebido em ${data(quando(c,'pago'))}</div>`:s.dica?`<div class="next">${esc(s.dica)}</div>`:'';
+  const hist=(c.historico||[]).map(h=>`<li>${data(h.em)}: ${esc((ST[h.status]||{}).nome||h.status)}</li>`).join('');
+  return `<article class="lead" data-id="${esc(c.id)}" style="border-left-color:${COR[c.status]||'#dfe8e6'}">
+  <div class="top">
+    <div class="who"><h3>${esc(c.nome)}</h3>
+      <div class="meta">${data(c.criado_em)} · ${esc(fone(c.celular))}${c.email?' · '+esc(c.email):''}</div>
+      <div style="margin-top:6px"><span class="tag">${esc(CANAL[c.canal]||CANAL[c.origem]||'Site')}</span><span class="tag">${c.tipo==='empresa'?'Empresa':'Casa'}</span>${c.distribuidora?`<span class="tag">${esc(c.distribuidora)} · ${esc(c.uf)}</span>`:''}${c.valor_conta?`<span class="tag">${brl0(num(c.valor_conta))}/mês</span>`:''}${c.kwh?`<span class="tag">${esc(c.kwh)} kWh</span>`:''}${c.rci?'<span class="tag">Valores a receber</span>':''}</div>
+    </div>
+    <div><select class="st" data-a="status" aria-label="Status">${opts}</select>${prev}</div>
+  </div>
+  <div class="grid">
+    <div>${docsH}${velho}</div>
+    <div>
+      <label class="sm">Comissão (valor do painel ELLO)</label>
+      <div class="com"><input data-a="comissao" inputmode="decimal" value="${temCom?esc(String(c.comissao).replace('.',',')):''}" placeholder="${est?esc(brl(est).replace('R$','').trim()):'0,00'}"><span class="muted">${temCom?'':est?'≈ '+brl0(est)+' (estimativa)':'informe o kWh'}</span></div>
+      <textarea data-a="obs" placeholder="Anotações (ex.: falta conta de março)">${esc(c.obs)}</textarea>
+    </div>
+  </div>
+  <div class="acts">
+    ${c.celular?`<a class="btn g" target="_blank" rel="noopener" href="https://wa.me/${esc(String(c.celular).replace(/\D/g,''))}?text=${encodeURIComponent('Oi, '+String(c.nome).split(' ')[0]+'! ')}">WhatsApp</a>`:''}
+    <button class="btn l" data-a="copiar">Copiar dados</button>
+    <button class="btn l" data-a="anexar">+ Anexar documento</button>
+    ${docs.length?'<button class="btn l" data-a="baixar">Baixar todos</button><button class="btn r" data-a="apagar">Apagar documentos</button>':''}
+    <button class="btn r" data-a="excluir">Excluir cliente</button>
+  </div>
+  ${hist?`<details><summary>Histórico</summary><ul>${hist}</ul></details>`:''}
+</article>`;
+}
+
+// ---------- ações ----------
+const achar=el=>{const a=el.closest('.lead');return a&&todos.find(c=>c.id===a.dataset.id)};
+function troca(novo){const i=todos.findIndex(c=>c.id===novo.id);if(i>=0)todos[i]=novo;desenhar()}
+async function agir(fn,okMsg){try{const r=await fn();if(okMsg)toast(okMsg);return r}catch(e){if(!precisaLogin(e)){console.error(e);toast('Erro: '+e.message)}}}
+
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.f;desenhar()}};
+$('busca').oninput=desenhar;
+$('bAtual').onclick=()=>carregar().then(()=>toast('Atualizado'));
+
+$('lista').addEventListener('change',async e=>{const a=e.target.dataset.a,c=achar(e.target);if(!c)return;
+  if(a==='status'){const r=await agir(()=>Portal.atualizar(c,{status:e.target.value}),'Status: '+ST[e.target.value].nome);r?troca(r):desenhar()}
+  if(a==='comissao'){const v=e.target.value.trim(),r=await agir(()=>Portal.atualizar(c,{comissao:v?num(v):null}),'Comissão salva');if(r)troca(r)}
+  if(a==='obs'){const r=await agir(()=>Portal.atualizar(c,{obs:e.target.value}),'Anotação salva');if(r){const i=todos.findIndex(x=>x.id===r.id);todos[i]=r}}
+});
+
+let anexarEm=null;
+$('lista').addEventListener('click',async e=>{const el=e.target.closest('[data-a]');if(!el||el.tagName==='SELECT'||el.tagName==='INPUT'||el.tagName==='TEXTAREA')return;const c=achar(el);if(!c)return;const a=el.dataset.a;
+  if(a==='abrir'){const w=window.open('','_blank');const u=await agir(()=>Portal.linkDoc(c.docs[+el.dataset.i]));if(u&&w)w.location=u;else if(w)w.close()}
+  if(a==='baixar'){for(const d of c.docs){const u=await agir(()=>Portal.linkDoc(d));if(!u)break;const l=document.createElement('a');l.href=u+(Portal.modo==='supabase'?'&download='+encodeURIComponent(d.nome):'');l.download=d.nome;document.body.append(l);l.click();l.remove();await new Promise(r=>setTimeout(r,400))}}
+  if(a==='copiar'){const t=[`Nome: ${c.nome}`,`Tipo: ${c.tipo==='empresa'?'Empresa':'Residencial'}`,c.celular&&`WhatsApp: ${fone(c.celular)}`,c.email&&`E-mail: ${c.email}`,c.distribuidora&&`Distribuidora: ${c.distribuidora} (${c.uf})`,c.valor_conta&&`Conta média: ${brl0(num(c.valor_conta))}`,c.kwh&&`Consumo: ${c.kwh} kWh`].filter(Boolean).join('\n');
+    try{await navigator.clipboard.writeText(t);toast('Dados copiados')}catch(_){prompt('Copie os dados:',t)}}
+  if(a==='anexar'){anexarEm=c;$('anexo').click()}
+  if(a==='apagar'){if(!confirm(`Apagar os ${c.docs.length} documento(s) de ${c.nome}? Faça isso depois de cadastrar na ELLO. Os dados do cliente continuam no painel.`))return;
+    el.disabled=true;const r=await agir(()=>Portal.apagarDocs(c),'Documentos apagados');if(r)troca(r);else el.disabled=false}
+  if(a==='excluir'){if(!confirm(`Excluir ${c.nome} e todos os documentos? Não dá para desfazer.`))return;
+    const ok=await agir(()=>Portal.excluir(c).then(()=>true),'Cliente excluído');if(ok){todos=todos.filter(x=>x.id!==c.id);desenhar()}}
+});
+$('anexo').onchange=async()=>{const c=anexarEm,fs=[...$('anexo').files];$('anexo').value='';if(!c||!fs.length)return;
+  const grandes=fs.filter(f=>f.size>10*1024*1024);if(grandes.length){toast('Arquivo acima de 10 MB: '+grandes[0].name);return}
+  toast('Enviando…');const r=await agir(()=>Portal.anexar(c,fs.map(file=>({cat:'outros',file}))),'Documento anexado');if(r)troca(r)};
+
+$('bLink').onclick=async()=>{try{await navigator.clipboard.writeText(linkCli);toast('Link copiado: '+linkCli)}catch(_){prompt('Copie o link:',linkCli)}};
+
+$('bCsv').onclick=()=>{const col=[['Data',c=>data(c.criado_em)],['Nome',c=>c.nome],['WhatsApp',c=>fone(c.celular)],['E-mail',c=>c.email],['Tipo',c=>c.tipo],['Estado',c=>c.uf],['Distribuidora',c=>c.distribuidora],['Conta média',c=>c.valor_conta],['kWh',c=>c.kwh],['Canal',c=>CANAL[c.canal]||c.canal||c.origem],['Status',c=>(ST[c.status]||{}).nome||c.status],['Aprovado em',c=>data(quando(c,'aprovado'))],['Comissão',c=>String(comissaoDe(c)).replace('.',',')],['Comissão é estimativa',c=>c.comissao!=null&&c.comissao!==''?'não':'sim'],['Anotações',c=>c.obs]];
+  const cel=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const csv='﻿'+[col.map(x=>x[0]).join(';')].concat(todos.map(c=>col.map(x=>cel(x[1](c))).join(';'))).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='clientes-'+new Date().toISOString().slice(0,10)+'.csv';a.click()};
+
+// ---------- novo cliente (WhatsApp) ----------
+const E=C.estados||{},ufs=Object.keys(E).sort((a,b)=>E[a].nome.localeCompare(E[b].nome));
+$('nUf').innerHTML=ufs.map(u=>`<option value="${u}">${esc(E[u].nome)}</option>`).join('');
+const nDists=()=>{const u=$('nUf').value;$('nDist').innerHTML=(u?[...new Set(E[u].opcoes.map(o=>o.dist))]:[]).concat(['Outra']).map(d=>`<option>${esc(d)}</option>`).join('')};
+$('nUf').onchange=nDists;if(E.RJ)$('nUf').value='RJ';nDists();
+$('bNovo').onclick=()=>{$('fNovo').reset();if(E.RJ)$('nUf').value='RJ';nDists();$('nErr').textContent='';$('dNovo').showModal();$('nNome').focus()};
+$('nCancel').onclick=e=>{e.preventDefault();$('dNovo').close()};
+$('fNovo').onsubmit=async e=>{e.preventDefault();
+  const nome=$('nNome').value.trim(),cel=$('nCel').value.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');
+  const fs=[...$('nFat').files].map(file=>({cat:'fatura',file})).concat([...$('nDoc').files].map(file=>({cat:'documento',file})));
+  const erro=nome.length<3?'Informe o nome.':cel&&(cel.length<10||cel.length>11)?'WhatsApp com DDD (10 ou 11 dígitos).':!$('nLgpd').checked?'Confirme que o cliente autorizou o uso dos dados.':fs.some(x=>x.file.size>10*1024*1024)?'Cada arquivo pode ter no máximo 10 MB.':'';
+  if(erro){$('nErr').textContent=erro;return}
+  const dados={origem:'whatsapp',canal:$('nCanal').value,tipo:$('nTipo').value,nome,celular:cel?'55'+cel:null,email:$('nEmail').value.trim()||null,
+    uf:$('nUf').value,distribuidora:$('nDist').value,valor_conta:num($('nValor').value)||null,kwh:num($('nKwh').value)||null,rci:false,consentimento:true};
+  $('nSalvar').disabled=true;$('nSalvar').textContent='Salvando…';
+  const r=await agir(()=>Portal.salvarCliente(dados,fs,(i,n)=>{$('nSalvar').textContent=`Enviando ${i} de ${n}…`},true),'Cliente salvo');
+  $('nSalvar').disabled=false;$('nSalvar').textContent='Salvar cliente';
+  if(r){$('dNovo').close();await carregar()}
+};
+
+tela();
+})();
+</script>
+</body>
+</html>

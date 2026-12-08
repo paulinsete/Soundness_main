@@ -10,6 +10,7 @@
 <style>
 :root{--ink:#10201f;--muted:#55706d;--line:#dfe8e6;--bg:#f4f8f7;--brand:#0d3b3a;--brand2:#13615d;--accent:#f5c84c;--bad:#b42318;--grad:linear-gradient(140deg,#0d3b3a 0%,#13615d 60%,#1a7a63 100%)}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 button,input,select{font:inherit;color:inherit}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
@@ -113,6 +114,7 @@ ol li{margin-bottom:8px}
         <li>CPF do titular, caso não conste no documento de identidade</li>
         <li id="dT" hidden>RG da testemunha em PDF ou PNG</li>
       </ol>
+      <a class="btn" id="up" hidden>Anexar os documentos aqui no site</a>
       <a class="btn" id="docs" target="_blank" rel="noopener">Abrir conversa para enviar os documentos</a>
       <a class="btn go" id="cli" target="_blank" rel="noopener" hidden>Ou cadastre sua conta direto na área do cliente</a>
       <button class="btn gh" type="button" id="again">Corrigir meus dados</button>
@@ -201,6 +203,9 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
   const m=missing();
   if(m.length){for(const id in chk)$(id).classList.toggle('bad',!chk[id]());$('miss').textContent='Falta: '+m.join(', ')+'.';const f=document.querySelector('.f.bad');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});return}
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg()),'_blank');
+  if(C.portal&&C.portal.ativo){const u=new URLSearchParams({nome:cl($('nome').value),cel:$('cel').value.trim(),email:$('mail').value.trim()});
+    if(sim.uf)u.set('uf',sim.uf);if(sim.dist)u.set('dist',sim.dist);if(sim.valor)u.set('valor',String(sim.valor));if(sim.emp)u.set('perfil','empresa');if(oc)u.set('o',oc);if(valores)u.set('rci','1');
+    $('up').href='/enviar?'+u;$('up').hidden=false;$('docs').className='btn gh';$('docs').textContent='Prefiro mandar pelo WhatsApp'}
   $('form').style.display='none';$('done').classList.add('show');$('done').scrollIntoView({behavior:'smooth',block:'start'});
 });
 $('docs').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Seguem as 3 faturas de energia (PDF) e os documentos para o meu cadastro:');
