@@ -46,8 +46,8 @@ window.CONFIG = {
   // grátis em supabase.com e siga o README (seção "Portal de documentos").
   portal: {
     ativo: true,           // true: "Quero aderir" leva o cliente para /enviar (anexar documentos no site)
-    supabaseUrl: '',       // ex.: 'https://abcdefgh.supabase.co'  (Project Settings → API)
-    supabaseAnonKey: '',   // chave "anon public" ou "publishable" (essa pode ficar no site; nunca use a service_role)
+    supabaseUrl: 'https://biphvspgyrnwcvnmmwur.supabase.co',       // ex.: 'https://abcdefgh.supabase.co'  (Project Settings → API)
+    supabaseAnonKey: 'sb_publishable_s_x_WP7nW5JvWZ-QMoeciQ_a-PT2W58',   // chave "anon public" ou "publishable" (essa pode ficar no site; nunca use a service_role)
   },
 
   // Estimativa de comissão no painel (o valor real aparece no painel da ELLO)
