@@ -1,65 +1,147 @@
-# Guia do consultor: afiliação, adesão do cliente e cuidados
+# Plano do consultor ELLO: comissões, pagamentos e passo a passo
 
-*Pesquisa feita em dezembro de 2026. Confirme as condições direto com cada empresa antes de começar.*
+*Levantamento de 08/12/2026, feito a partir do site e do contrato público da ELLO (ellobr.com: "Termos de Uso, Contrato de Adesão, Regulamento Operacional, Plano de Negócios e Código de Ética da ELLO GLOBAL LTDA", CNPJ 69.972.832/0001-76). Os números podem mudar: confira no seu painel e no contrato na hora de entrar.*
 
-## 1. Com quem se afiliar (foco no Rio de Janeiro)
+## 1. Quem é a ELLO e como o processo funciona
 
-No Rio, o detalhe que decide tudo é a **Light**, que atende a capital e a maior parte da Baixada. Várias empresas não atendem a Light hoje. A ELLO, usada pela calculadora que você mostrou, deixa a Light como "em breve", e a iGreen diz que a Light está "em stand by".
+- **Empresa:** ELLO GLOBAL LTDA, CNPJ 69.972.832/0001-76. Plataforma em **ellobr.com**.
+  - Não confunda com a "Ello Energia Representações e Negócios Ltda" (CNPJ 05.639.533/0001-31, de BH), que é outra empresa.
+- **O que vende:** a ELLO é **intermediadora**, não dona das usinas. Ela trabalha com três produtos:
+  - **GD:** desconto na conta, com usinas parceiras;
+  - **RCI-E:** recuperação de valores cobrados a mais na conta de luz;
+  - **Mercado Livre:** para empresas grandes.
+- **Quem faz o processo:** a ELLO.
+  1. O consultor coleta a conta e os documentos do cliente e lança tudo na plataforma da ELLO (tela "Oportunidades").
+  2. A equipe da ELLO faz a triagem, valida o consumo e conecta o cliente a uma usina parceira.
+  3. A usina faz o cadastro na distribuidora.
+  4. Na restituição, a ELLO conduz a operação com profissionais habilitados, e o cliente assina o contrato pelo Gov.br.
+- **Modelo de negócio:** além da venda, existe **rede de consultores**: sistema "Unilevel" com até 8 níveis, taxa de entrada, mensalidade e bônus por recrutar. Para entrar, é obrigatório informar o **ID de um patrocinador**.
+  - O Alex é o consultor **ELLO-001151**. Se você entrar pelo código dele, ele ganha com a sua entrada e com a sua produção (detalhes no item 3).
 
-| Empresa | Atende Light? | Como você ganha | Exigências | Observações |
-|---|---|---|---|---|
-| **Órigo Energia** (EBES Sistemas de Energia S.A., CNPJ 12.194.903/0001-30) | **Sim** (aparece no mapa de atuação) | Comissão "por contrato assinado e ativo", acompanhada no Portal do Parceiro | Pessoa física **ou** jurídica, sem custo de adesão e sem experiência | Mais de 98 mil clientes e 6.500 parceiros, mais de 280 fazendas solares. Dois modelos: **Clube Órigo Pro** (você só indica e a Órigo fecha) e **Clube Órigo Master** (empresa com equipe, comissão maior e recorrente). Cadastro em `origoenergia.com.br/parcerias` |
-| **Desperta Energia** (CNPJ 44.579.996/0001-07, BH/MG) | **Sim** (Light · RJ no mapa) | **Até 3,5% do valor pago pelo cliente, todo mês**, enquanto ele pagar | Formulário aceita "Não tenho empresa" | Link de indicação pronto na Área do Parceiro. Cliente recebe 2 faturas, cancela com 120 dias de aviso e tem o 1º crédito em até 90 dias. Cadastro em `despertaenergia.com/parceiros` |
+## 2. Quanto você ganha por cliente
 
-**Recomendação:** faça o cadastro nas **duas**. A calculadora já está montada com as duas e mostra as duas opções para quem é cliente Light. Assim o cliente escolhe e você não perde venda.
+### Desconto na conta (GD): o produto principal
 
-**Para Enel Rio e Energisa Minas-Rio** (Niterói, São Gonçalo, Região dos Lagos, interior): a Órigo e a Desperta não mostram atendimento nessas distribuidoras no RJ. Quem atende são a ELLO (Enel 12%, Energisa Rio 20%) e a iGreen (Enel Rio 8% a 14%, com consumo mínimo de 300 kWh). Ambas trabalham com rede de consultores/licenciados. Por isso a calculadora mostra essas duas como "sob consulta" até você ter um fornecedor para elas.
+| Item | Regra oficial |
+|---|---|
+| Base de cálculo | **R$ 0,75 por kWh validado × fator da usina** (cláusula 13.13) |
+| Seu percentual | **Não está fixado no contrato** (cl. 65.8): sai na "condição comercial" de cada usina, no painel Cobertura. No simulador interno da plataforma, o padrão é **40% da base** |
+| Quando cai | Venda lançada e auditada no mês **M** → comissão na carteira **entre os dias 25 e 30 do mês M+1** (cl. 13.16) |
+| Campanhas | Podem pagar em 2 parcelas: a **1ª no ciclo seguinte ao lançamento** e a **2ª só depois que o cliente paga a 1ª fatura** |
+| Recorrência | **0,5% ao mês, por 12 meses**, por conta ativa. Começa depois de **120 dias de carência** e só enquanto o cliente continuar ativo e pagando |
 
-### Passo a passo da sua afiliação
+**Exemplos** (fator da usina 1 e 40%; confirme os números reais no painel):
 
-1. Preencha o formulário de parceiro da Órigo e da Desperta. **Só você pode fazer isso**, porque são os seus dados.
-2. No contato do time comercial, pergunte e **peça por escrito**:
-   - qual é a comissão (valor fixo ou %), se é única ou mensal, e por quanto tempo;
-   - se a comissão para quando o cliente cancela ou atrasa;
-   - se precisa de CNPJ/MEI para receber, e quando o pagamento cai;
-   - a **tabela de descontos por distribuidora no RJ**: percentual, consumo mínimo, fidelidade e multa;
-   - se você pode usar o nome e a logo da empresa no seu site.
-3. Pegue o **link de indicação** no portal e coloque em `config.js`.
-4. Troque os percentuais provisórios pela tabela oficial e mude `tabelaConfirmada` para `true`.
+| Cliente | Consumo | Base (kWh × 0,75) | Comissão estimada |
+|---|---|---|---|
+| Casa pequena | 200 kWh | R$ 150 | **≈ R$ 60** |
+| Casa média | 300 kWh | R$ 225 | **≈ R$ 90** |
+| Casa grande / comércio | 800 kWh | R$ 600 | **≈ R$ 240** |
+| Empresa | 2.000 kWh | R$ 1.500 | **≈ R$ 600** |
 
-Se for receber comissões com frequência, abrir um **MEI** costuma ser o caminho mais simples para emitir nota. Confirme com a empresa se ela exige.
+A recorrência é pequena: algo como R$ 1 a R$ 2 por mês por cliente residencial. **O dinheiro está na comissão da venda**, não na recorrência.
 
-## 2. Como funciona a entrada do cliente (o "requerimento")
+### Valores a receber (RCI-E)
 
-**Quem faz o pedido junto à distribuidora é o fornecedor (Órigo/Desperta), não você e nem o cliente.**
+| Item | Regra oficial (cl. 14 e 65.4) |
+|---|---|
+| Quem pode | Conta média **a partir de R$ 500/mês** |
+| Honorários da ELLO | **50% do que for recuperado** (o cliente fica com os outros 50%) |
+| Sua comissão | **10% do valor efetivamente recuperado** |
+| Prazo médio | **Pessoa física: ~4 meses. Empresa: ~12 meses** (estimativa, não é garantia) |
+| Quando cai | Só depois que o valor for de fato recuperado e recebido. Estimativa não gera comissão |
 
-1. **Você** capta o cliente: ele simula, manda a simulação pelo WhatsApp e clica no seu link de indicação ou faz o pré-cadastro.
-2. **O cliente (titular da conta)** assina o termo de adesão com o fornecedor, por assinatura digital. Com isso ele entra no consórcio/cooperativa dona da usina. Em geral precisa de:
-   - conta de luz recente (PDF);
-   - documento com foto e CPF (ou CNPJ, se for empresa);
-   - conta sem débitos em aberto.
-   - Algumas empresas pedem o login do site da distribuidora para ler o histórico de consumo.
-3. **O fornecedor** inclui a conta do cliente na lista de beneficiários da usina e informa à distribuidora (Light, Enel…) quanto dos créditos vai para cada participante. É esse cadastro que faz o crédito aparecer na conta.
-4. **A distribuidora** passa a abater os créditos na fatura. O 1º crédito aparece em **até 90 dias**, conforme o ciclo de leitura.
-5. **Todo mês** o cliente paga a conta da distribuidora (menor) e a fatura do fornecedor pelos créditos, ou uma fatura única, dependendo da empresa. **Você** recebe a comissão pelo portal.
+Exemplo: se forem recuperados R$ 2.000, o cliente recebe R$ 1.000, a ELLO R$ 1.000 e você **R$ 200**.
 
-O cliente não troca de distribuidora, não instala nada e normalmente não troca a titularidade da conta.
+### Mercado Livre (empresas grandes)
+Comissão sobre MWh/mês × duração do contrato (60 a 96 meses), paga no mês seguinte à aprovação, de uma vez. Não há recorrência.
 
-**Quem costuma ficar de fora:** tarifa social/baixa renda, quem já tem placa solar, conta com débito, conta parcelada e consumo abaixo do mínimo do fornecedor.
+## 3. Quanto custa e o que mais existe no plano
 
-## 3. Os "valores a receber" (restituição) da calculadora original
+| Item | Valor |
+|---|---|
+| **Credenciamento (entrada)** | **R$ 99,90** promocional (tabela: R$ 249,90), por Pix em nome da ELLO GLOBAL LTDA |
+| **Mensalidade** | **R$ 34,90**, desde nov/2026, com vencimento no dia do aniversário do seu cadastro. Pode ser descontada do seu saldo até 3 dias antes |
+| Atraso na mensalidade | Você **perde os bônus de rede** do período (carência de 5 dias). Suas comissões de venda direta continuam |
+| Bônus por recrutar | Quem te patrocina ganha **R$ 50** quando você paga a entrada, mais **R$ 5 por nível** acima dele (até o 8º) |
+| Royalty de mensalidade | **R$ 3 por nível**, todo mês, sobre cada mensalidade paga pela sua rede (até 8 níveis) |
+| Comissão de rede | Depende do seu cargo: **Consultor** só ganha venda direta; **Supervisor** ganha níveis 1 e 2; **Coordenador**, 1 a 4; **Gerente**, 1 a 5; **Diretor**, 1 a 6; **Vice-Presidente**, 1 a 7; **Presidente**, 1 a 8 |
 
-A calculadora que você mostrou também capta pessoas para uma **ação de restituição dos últimos 5 anos**. Ela pede procuração e contrato pelo Gov.br, e para titulares acima de 80 anos exige uma testemunha. **Deixei isso fora da sua versão**, por três motivos:
+**É assim que o Alex ganha com você:** se você entrar pelo código dele, ele recebe R$ 50 na sua entrada, R$ 3 por mês da sua mensalidade e, conforme o cargo dele, uma parte das suas vendas.
 
-- **Só advogado inscrito na OAB pode entrar com o pedido.** O cliente assina um contrato de honorários e uma procuração, e o escritório fica com uma parte do que recuperar. O consultor não pode requerer nada.
-- **O Código de Ética da OAB proíbe advogados de pagar por captação de clientes.** Receber comissão por indicar casos pode trazer problema para você e para o escritório.
-- **O assunto é incerto.** Parte do valor (PIS/Cofins calculado sobre o ICMS) já está sendo devolvida pela ANEEL como desconto nos reajustes, sem ação. Também há decisões dizendo que o consumidor não tem legitimidade para cobrar isso na Justiça.
+## 4. Como você recebe (saque)
 
-Se você quiser oferecer isso mesmo assim, faça parceria formal com um escritório e peça a ele, por escrito, como você pode participar sem ferir as regras da OAB.
+- **Pix**, só para chave do **seu próprio CPF ou CNPJ**.
+- Pedidos de **segunda a sexta, em dias úteis, das 8h às 18h** (horário de Brasília). Processamento **em até 7 dias** após o pedido.
+- PIN de 6 dígitos. Se trocar a chave Pix, fica **24 horas** sem poder sacar.
+- **Desde 01/12/2026 o saque exige nota fiscal de serviço (NFS-e)** de "intermediação e agenciamento de serviços e negócios". Na prática, **você precisa de CNPJ** (MEI, se essa atividade for permitida no MEI, ou microempresa). Confirme com um contador.
+- É preciso estar ativo e com a mensalidade em dia.
 
-## 4. Cuidados para não ter dor de cabeça
+## 5. Comparação com outras empresas
 
-- **Não use o nome nem a logo de uma empresa** no site sem autorização escrita dela.
-- **Não prometa número exato.** A simulação é estimativa, e a página já deixa isso claro.
-- **LGPD:** peça só os dados necessários, não guarde documentos de clientes no celular depois da adesão e não repasse dados para terceiros.
-- **Atualize a tabela** sempre que o fornecedor mudar os percentuais (campo `dataTabela`).
+| Empresa | Entrada / mensalidade | Comissão | Atende a Light (Rio capital)? |
+|---|---|---|---|
+| **ELLO** | R$ 99,90 + R$ 34,90/mês | ≈40% de (kWh × R$ 0,75 × fator) uma vez, + 0,5%/mês por 12 meses; restituição 10% | **Não** ("em breve"). Atende Enel (12%) e Energisa Rio (20%) |
+| **Desperta Energia** | Grátis | **Até 3,5% de tudo que o cliente paga, todo mês**, enquanto ele ficar | **Sim** |
+| **Órigo Energia** | Grátis | Por contrato ativo (valor não divulgado; informado no cadastro) | **Sim** |
+| **Lex / Alexandria** | R$ 99,90/ano | 40% + 0,5% de recorrência + 2% a 5% da rede (anúncio da empresa) | Não verificado |
+
+Conta rápida para um cliente com conta de R$ 300 e 300 kWh:
+- **ELLO:** ≈ R$ 90 de uma vez, mais uns R$ 18 ao longo de um ano.
+- **Desperta:** até ≈ R$ 10 por mês, sem prazo para acabar (≈ R$ 120 por ano, se ele ficar).
+
+**Recomendação:** você pode ser consultor de **mais de uma empresa**, porque o contrato da ELLO não proíbe outras empresas, só desviar clientes dela.
+- A ELLO cobre Enel e Energisa no RJ e mais 17 estados, além da restituição.
+- **Desperta ou Órigo cobrem a Light**, que é a maior parte da cidade do Rio e que a ELLO ainda não atende.
+- Juntas, você atende praticamente todo mundo.
+
+## 6. Plano concreto, passo a passo
+
+### Semana 1: montar a base
+1. **Entrar na ELLO.** Cadastre-se em `ellobr.com/auth?mode=signup&ref=CÓDIGO-DO-PATROCINADOR` (o do Alex é `ELLO-001151`). Use CPF ou CNPJ.
+2. **Ler o contrato inteiro antes de aceitar.** Leia principalmente as cláusulas 5, 9 a 11, 13, 14, 22, 23, 27, 31, 32 e 65.
+3. **Pagar o credenciamento** (R$ 99,90) **só por Pix em nome da ELLO GLOBAL LTDA**, nunca para conta de pessoa física (cl. 5.7 a 5.9).
+4. **Pegar no painel:**
+   - seu código ELLO;
+   - seu link de cliente (`ellobr.com/cliente/SEU-CÓDIGO`);
+   - seu link de consultor;
+   - a **tabela de Cobertura com o fator e a comissão de cada usina**. Esse é o número que decide quanto você ganha.
+5. **Abrir CNPJ** com um contador, para emitir a NFS-e e conseguir sacar.
+6. **Cadastrar-se também na Desperta e/ou na Órigo** para atender a Light: `despertaenergia.com/parceiros` e `origoenergia.com.br/parcerias`.
+
+### Semana 1: colocar a calculadora no ar
+7. No `config.js`, preencha nome, WhatsApp, Instagram, código ELLO e os dois links da ELLO.
+8. Publique na Vercel, de graça (passo a passo no `README.md`).
+9. Crie o WhatsApp Business, o Instagram profissional e um QR Code apontando para `seusite/rj/qr`.
+
+### Semana 2 em diante: rotina de vendas
+10. **Lista de 100 contatos**: família, amigos, comércio do bairro, condomínios, igrejas, grupos. Empresas e comércios valem mais, porque consomem mais kWh.
+11. **Divulgação diária** com os links rastreados: `/rj/gp` nos grupos, `/rj/st` no status, `/rj/ig` no Instagram.
+12. **Para cada interessado:**
+    1. Ele faz a simulação e manda no seu WhatsApp.
+    2. Ele faz o cadastro em `/cadastro` e envia as 3 faturas e os documentos.
+    3. Você lança a oportunidade na plataforma da ELLO.
+    4. A ELLO valida e conecta a usina, e o cliente paga a 1ª fatura.
+    5. A comissão cai entre os dias 25 e 30 do mês seguinte ao lançamento.
+13. **Clientes da Light:** encaminhe pelo seu link da Desperta ou da Órigo.
+14. **Contas a partir de R$ 500:** ofereça também a análise de valores a receber.
+
+### Metas de referência
+
+| Ritmo | Comissão GD estimada/mês* | Menos a mensalidade |
+|---|---|---|
+| 5 clientes residenciais | ≈ R$ 450 | ≈ R$ 415 |
+| 10 clientes residenciais | ≈ R$ 900 | ≈ R$ 865 |
+| 10 residenciais + 2 comércios (800 kWh) | ≈ R$ 1.380 | ≈ R$ 1.345 |
+
+\*Com 300 kWh por cliente, fator 1 e 40%. Antes de impostos e sem contar recorrência, restituição ou rede.
+
+## 7. Riscos que você precisa saber
+
+- **Rede com taxa de entrada e mensalidade.** O contrato diz que não há garantia de ganho (cl. 59), e a renda real vem de **vender energia**, não de recrutar. Desconfie de quem promete renda pelo recrutamento.
+- **A comissão de GD não é um número fixo no contrato:** depende do "fator da usina" e da condição comercial vigente. Confira no painel antes de prometer qualquer coisa a si mesmo.
+- **Na cidade do Rio, a ELLO não atende a Light hoje.** Sem um segundo fornecedor, você perde a maior parte do público da capital.
+- **Restituição (RCI-E):** o próprio contrato da ELLO (cl. 14.19 a 14.24) reconhece que serviços jurídicos só podem ser feitos por advogados e que a comissão não vale se for "captação ilícita de clientela". Não prometa valores, porque o contrato proíbe (cl. 14.5 e 40.2).
+- **Publicidade:** é proibido prometer economia não autorizada, garantir aprovação ou usar logos de parceiros sem autorização (cl. 40). Identifique-se como **consultor independente**. A calculadora já mostra que é estimativa.
+- **Dados pessoais:** você vai receber documentos e CPF de clientes e testemunhas. Guarde só o necessário, apague depois de lançar na plataforma e não repasse para ninguém (LGPD, cl. 41).
+- **Conferir a empresa:** antes de pagar, consulte o CNPJ 69.972.832/0001-76 no site da Receita Federal e procure "ELLO GLOBAL" no Reclame Aqui. Não consegui acessar esses dois daqui.

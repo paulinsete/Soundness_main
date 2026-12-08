@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/:path((?!cadastro$)[^.]+)", "destination": "/index.html" }
+    { "source": "/valores", "destination": "/cadastro.html" },
+    { "source": "/:path((?!cadastro$|valores$)[^.]+)", "destination": "/index.html" }
   ]
 }

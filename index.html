@@ -94,6 +94,12 @@ select:focus,.inp:focus,button:focus-visible,a:focus-visible{outline:3px solid #
 .warn:empty{display:none}
 .tip{margin-top:14px;border-radius:12px;padding:14px;background:#fff8e6;border:1px solid #f3e2ad;font-size:14px}
 .tip b{display:block}
+.tip.gold{background:#fff3c8;border-color:#efd27a}
+.tip.gold a{display:inline-block;margin-top:8px;font-weight:800;color:var(--brand)}
+.note2{background:#eef7f5;border:1px solid #cfe7e1;border-radius:12px;padding:10px 14px;font-size:14px;margin:-4px 0 10px}
+.chips.fid{grid-template-columns:repeat(3,1fr)}
+.chips.fid .chip{flex-direction:column;align-items:flex-start;gap:0}
+.chip.sb .pc{color:var(--warn);font-size:13px}
 
 /* resultado */
 .res{background:var(--grad);color:#fff;position:sticky;top:16px}
@@ -223,7 +229,12 @@ footer b{color:var(--ink)}
       <div class="step" id="s2">
         <h3><i>2</i>Qual é a sua distribuidora?</h3>
         <p class="hint" style="margin:-6px 0 10px">Está escrito no topo da sua conta de luz.</p>
+        <div class="note2" id="aviso" hidden></div>
         <div class="chips" id="dist"></div>
+        <div id="fidBox" hidden style="margin-top:14px">
+          <b style="font-size:15px">Fidelidade</b>
+          <div class="chips fid" id="fid" style="margin-top:6px"></div>
+        </div>
         <div class="cond" id="cond"></div>
       </div>
 
@@ -238,6 +249,7 @@ footer b{color:var(--ink)}
           <p class="hint" id="kwhH"></p>
         </div>
         <div class="warn" id="warn" role="status"></div>
+        <div class="tip gold" id="rcard" hidden><b>🎁 Boa notícia: você pode ter valores a receber</b>Vale para qualquer distribuidora. Ao enviar a simulação, eu verifico para você.<a href="/valores" id="rcardL">Solicitar a análise agora →</a></div>
         <div class="tip" id="mlv" hidden><b>Conta empresarial alta?</b>Sua empresa pode ter condições ainda melhores no Mercado Livre de Energia. Ao enviar a simulação, eu avalio para você.</div>
       </div>
     </form>
@@ -254,7 +266,7 @@ footer b{color:var(--ink)}
       </div>
       <div class="cmp">
         <div class="bar"><span>Conta hoje</span><div><i id="bNow" style="width:100%"></i></div><b id="vNow">R$ 0</b></div>
-        <div class="bar e"><span>Com desconto</span><div><i id="bNew" style="width:100%"></i></div><b id="vNew">R$ 0</b></div>
+        <div class="bar e"><span id="lblNew">Com desconto</span><div><i id="bNew" style="width:100%"></i></div><b id="vNew">R$ 0</b></div>
       </div>
       <div class="five"><div>Em 5 anos, você economiza<small>sem contar reajustes da tarifa</small></div><b id="k5">R$ 0</b></div>
       <div class="wait" id="wait" hidden></div>
@@ -310,7 +322,7 @@ footer b{color:var(--ink)}
 
   <section class="blk" id="consultor" hidden>
     <div class="join">
-      <div><h2>Seja consultor</h2><p>Gere renda indicando energia com desconto para casas e empresas. Eu te explico como funciona, sem compromisso.</p></div>
+      <div><h2 id="joinT">Seja consultor</h2><p>Gere renda indicando energia com desconto para casas e empresas. Eu te explico como funciona, sem compromisso.</p></div>
       <a class="cta" id="joinL" target="_blank" rel="noopener">Quero ser consultor</a>
     </div>
   </section>
@@ -345,6 +357,7 @@ const F=C.fornecedores||{};
 const WA=String(C.consultor.whatsapp||'').replace(/\D/g,'');
 const NOME=C.consultor.nome||'';
 const MES=12;
+const MARCA=C.marca||'';
 
 // ---------- dados do consultor ----------
 $('cNome').textContent=$('fNome').textContent=NOME;
@@ -355,12 +368,15 @@ if(C.consultor.instagram){$('cIg').href='https://instagram.com/'+encodeURICompon
 $('prov').hidden=!!C.tabelaConfirmada;
 $('dt').textContent=C.dataTabela||'';
 {const fs=Object.values(F).map(f=>f.nome).filter(Boolean);$('fForn').textContent=fs.length?'Fornecedores parceiros: '+fs.join(', ')+'.':''}
-if(C.mostrarSejaConsultor){$('consultor').hidden=false;$('joinL').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, '+NOME.split(' ')[0]+'! Vi o simulador e quero saber como ser consultor.')}
+if(C.mostrarSejaConsultor){$('consultor').hidden=false;$('joinT').textContent='Seja Consultor'+(MARCA?' '+MARCA:'');$('joinL').textContent='Quero ser Consultor'+(MARCA?' '+MARCA:'');$('joinL').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, '+NOME.split(' ')[0]+'! Vi o simulador e quero saber como ser Consultor'+(MARCA?' '+MARCA:'')+'.')}
+if(MARCA)$('lblNew').textContent='Com '+MARCA;
 
 // ---------- percentuais ----------
-function pctMax(o){return o.tipo==='consulta'?0:o.tipo==='faixa'?Math.max(...o.faixas.map(f=>f[1])):o.desconto}
+const semNum=o=>o.tipo==='consulta'||o.tipo==='embreve';
+function pctMax(o){return semNum(o)?0:o.tipo==='faixa'?Math.max(...o.faixas.map(f=>f[1])):o.tipo==='fidelidade'?Math.max(...o.planos.map(f=>f[0])):o.desconto}
 function pctOf(o,k){
-  if(o.tipo==='consulta')return 0;
+  if(semNum(o))return 0;
+  if(o.tipo==='fidelidade'){const pl=o.planos[st.f]||o.planos[0];return pl[0]}
   if(o.tipo==='faixa'){if(!k)return o.desconto;let p=0;for(const [min,v] of o.faixas)if(k>=min)p=v;return p}
   return o.desconto;
 }
@@ -370,7 +386,7 @@ $('stUf').textContent=UFS.length+(UFS.length>1?' estados':' estado');
 $('uf').innerHTML=UFS.map(u=>`<option value="${u}">${esc(E[u].nome)} (${u})${maxUf(u)?' · até '+maxUf(u)+'%':''}</option>`).join('');
 
 // ---------- estado da página ----------
-let st={uf:UFS[0],i:0,fat:'',kwh:'',rj:'0',p:'casa'};
+let st={uf:UFS[0],i:0,f:0,fat:'',kwh:'',rj:'0',p:'casa'};
 try{const s=JSON.parse(localStorage.getItem('calc-luz-v1')||'null');if(s&&E[s.uf])st={...st,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem('calc-luz-v1',JSON.stringify(st))}catch(e){}};
 
@@ -389,8 +405,8 @@ const Q=new URLSearchParams(location.search);
     else if(ORIG[y])Q.set('origem',y);
     else if(uf&&y)Q.set('dist',y);
   }
-  const u=(Q.get('uf')||'').toUpperCase();if(E[u]&&u!==st.uf){st.uf=u;st.i=0}
-  const ds=nrm(Q.get('dist'));if(ds){const i=E[st.uf].opcoes.findIndex(o=>nrm(o.dist).startsWith(ds)||nrm(o.forn).startsWith(ds));if(i>=0)st.i=i}
+  const u=(Q.get('uf')||'').toUpperCase();if(E[u]&&u!==st.uf){st.uf=u;st.i=0;st.f=0}
+  const ds=nrm(Q.get('dist'));if(ds){const l=E[st.uf].opcoes;let i=l.findIndex(o=>nrm(o.dist)+(o.usina!=null?o.usina:'')===ds);if(i<0)i=l.findIndex(o=>nrm(o.dist).startsWith(ds)||nrm(o.forn).startsWith(ds));if(i>=0){st.i=i;st.f=0}}
   const v=Q.get('valor');if(v&&num(v))st.fat=String(v).replace('.',',');
   const pf=nrm(Q.get('perfil'));if(pf==='empresa'||pf==='casa')st.p=pf;
 }
@@ -413,11 +429,12 @@ function count(el,to,fmt){
 }
 
 // ---------- interface ----------
+const fornOf=o=>{const k=o.forn||C.fornecedorPadrao;return k&&F[k]?F[k].nome:''};
 function condTxt(o){
   const t=[];
   if(o.tipo==='faixa')t.push('Desconto por faixa de consumo: '+o.faixas.map((f,i)=>{const nx=o.faixas[i+1];return f[1]+'% ('+(nx?f[0]+' a '+(nx[0]-1)+' kWh':'acima de '+f[0].toLocaleString('pt-BR')+' kWh')+')'}).join(', ')+'.');
   if(o.minKwh)t.push('Consumo mínimo de '+o.minKwh+' kWh.');
-  if(o.minConta)t.push('Conta acima de '+brl0(o.minConta)+'.');
+  if(o.minConta)t.push('Fatura acima de '+brl0(o.minConta)+'.');
   if(o.fidelidade)t.push('Fidelidade: '+o.fidelidade+'.');
   if(o.condicoes)t.push(o.condicoes);
   return t.join(' ')||'Condições conforme o fornecedor.';
@@ -426,10 +443,13 @@ function ui(){
   $('uf').value=st.uf;
   const l=E[st.uf].opcoes;
   $('dist').innerHTML=l.map((o,i)=>{
-    const fn=o.forn&&F[o.forn]?F[o.forn].nome:'';
-    const pc=o.tipo==='consulta'?'sob consulta':(o.tipo==='faixa'?'<i>até</i>':'')+pctMax(o)+'%';
-    return `<button type="button" class="chip${o.tipo==='consulta'?' cs':''}" data-i="${i}" aria-pressed="${i===st.i}"><span><b>${esc(o.dist)}</b><small>${esc(fn||'Análise pelo WhatsApp')}</small></span><span class="pc">${pc}</span></button>`}).join('');
+    const sub=o.tipo==='embreve'?'Desconto mensal':o.usina!=null?'Usina '+MARCA+' '+o.usina:(fornOf(o)||'Análise pelo WhatsApp');
+    const pc=o.tipo==='consulta'?'sob consulta':o.tipo==='embreve'?'em breve':(o.tipo==='faixa'||o.tipo==='fidelidade'?'<i>até</i>':'')+pctMax(o)+'%';
+    return `<button type="button" class="chip${o.tipo==='consulta'?' cs':''}${o.tipo==='embreve'?' sb':''}" data-i="${i}" aria-pressed="${i===st.i}"><span><b>${esc(o.dist)}</b><small>${esc(sub)}</small></span><span class="pc">${pc}</span></button>`}).join('');
   const o=cur();
+  const av=E[st.uf].aviso;$('aviso').hidden=!(av&&o.tipo!=='embreve');$('aviso').textContent=av||'';
+  $('fidBox').hidden=o.tipo!=='fidelidade';
+  $('fid').innerHTML=o.tipo==='fidelidade'?o.planos.map((pl,i)=>`<button type="button" class="chip" data-f="${i}" aria-pressed="${i===st.f}"><b>${pl[0]}%</b><small>${esc(pl[1])}</small></button>`).join(''):'';
   $('cond').innerHTML='<b>Condições</b>'+esc(condTxt(o));
   const needK=o.tipo==='faixa'||!!o.minKwh;
   $('kwhBox').hidden=!needK;
@@ -447,7 +467,7 @@ function shareURL(o,fat,emp){
   const sg=[st.uf.toLowerCase()];
   const l=E[st.uf].opcoes,nm=nrm(o.dist);
   if(st.i>0&&l.findIndex(x=>nrm(x.dist)===nm)===st.i)sg.push(nm);
-  else if(st.i>0)sg.push(nrm(o.forn||o.dist));
+  else if(st.i>0)sg.push(nrm(o.dist)+(o.usina!=null?String(o.usina):''));
   if(fat)sg.push(String(Math.round(fat*100)/100).replace('.',','));
   if(emp)sg.push('emp');
   sg.push('ind');
@@ -456,21 +476,21 @@ function shareURL(o,fat,emp){
 
 function calc(){
   const o=cur(),fat=num(st.fat),k=num(st.kwh),r=num(st.rj)/100,emp=st.p==='empresa';
-  const cs=o.tipo==='consulta';
+  const cs=semNum(o),eb=o.tipo==='embreve';
   const w=[];
   let dp=pctOf(o,k);
   if(o.tipo==='faixa'&&k&&k<o.faixas[0][0]){w.push('A tabela por faixa começa em '+o.faixas[0][0]+' kWh.');dp=0}
   if(o.tipo==='faixa'&&!k)w.push('Informe o consumo em kWh para aplicar a faixa certa. Usando '+o.desconto+'% por enquanto.');
   if(o.minKwh&&k&&k<o.minKwh)w.push('Esta opção exige consumo mínimo de '+o.minKwh+' kWh.');
-  if(o.minConta&&fat&&fat<o.minConta)w.push('Esta opção exige conta acima de '+brl0(o.minConta)+'.');
+  if(o.minConta&&fat&&fat<=o.minConta)w.push('Esta opção exige fatura acima de '+brl0(o.minConta)+'.');
   $('warn').textContent=w.join(' ');
   const d=dp/100,mensal=fat*d,anual=mensal*12,nova=fat-mensal,contas=fat?anual/fat:0;
-  const fn=o.forn&&F[o.forn]?F[o.forn].nome:'';
+  const fn=fornOf(o);
 
-  $('tag').innerHTML='<i></i>'+esc(st.uf+' · '+o.dist+(fn?' · '+fn:'')+(cs?' · sob consulta':' · '+dp+'%'));
+  $('tag').innerHTML='<i></i>'+esc(st.uf+' · '+o.dist+(o.forn&&fn?' · '+fn:'')+(eb?' · em breve':cs?' · sob consulta':' · '+dp+'%'));
   $('who').textContent=emp?'Economia estimada da sua empresa em 12 meses':'Sua economia estimada em 12 meses';
-  if(cs){tw.delete($('anual'));$('anual').textContent='Sob consulta'}else count($('anual'),anual,brl);
-  $('cap').textContent=cs?'Ainda não tenho fornecedor cadastrado para esta distribuidora. Me chame que eu verifico para você.':fat?dp+'% de desconto sobre uma conta média de '+brl(fat):'Informe o valor médio da conta para calcular';
+  if(cs){tw.delete($('anual'));$('anual').textContent=eb?'Em breve':'Sob consulta'}else count($('anual'),anual,brl);
+  $('cap').textContent=eb?'O desconto mensal para clientes '+o.dist+' chega em breve. Me chame para ser avisado.':cs?'Ainda não tenho fornecedor cadastrado para esta distribuidora. Me chame que eu verifico para você.':fat?dp+'% de desconto sobre uma conta média de '+brl(fat):'Informe o valor médio da conta para calcular';
   count($('kM'),mensal,brl0);count($('kN'),nova,brl0);
   $('kC').textContent=contas.toLocaleString('pt-BR',{maximumFractionDigits:1});
   const mx=Math.max(fat,1);$('bNew').style.width=(cs?100:nova/mx*100)+'%';
@@ -479,6 +499,9 @@ function calc(){
   $('wait').hidden=cs||!fat;
   $('wait').innerHTML='Cada mês sem o desconto são <b>'+brl(mensal)+'</b> que '+(emp?'saem do caixa da empresa.':'ficam com a distribuidora.');
   $('mlv').hidden=!(C.mostrarMercadoLivre&&emp&&fat>=10000);
+  const rci=!!C.mostrarValoresAReceber&&fat>=(C.minimoValoresAReceber||500);
+  $('rcard').hidden=!rci;
+  $('wa').textContent=rci?'Enviar simulação e verificar valores a receber':'Enviar minha simulação no WhatsApp';
 
   // gráfico e tabela
   for(let i=0;i<MES;i++){const b=$('mb'+i);if(b)b.textContent=(i===2||i===5||i===8||i===11)&&mensal?brl0(mensal*(i+1)):''}
@@ -490,11 +513,13 @@ function calc(){
   // mensagem do WhatsApp
   const ln=['Olá, '+NOME.split(' ')[0]+'! '+(origem?'Cheguei '+origem+' e fiz':'Fiz')+' a simulação na calculadora.','',
     '⚡ *MINHA SIMULAÇÃO*','*Perfil:* '+(emp?'Empresa':'Residência'),'*Distribuidora:* '+o.dist+' ('+st.uf+')'];
-  if(fn)ln.push('*Fornecedor:* '+fn);
+  if(o.forn&&fn)ln.push('*Fornecedor:* '+fn);
   ln.push('*Conta média:* '+brl(fat));
   if(k)ln.push('*Consumo:* '+k.toLocaleString('pt-BR')+' kWh');
-  if(cs)ln.push('','Quero saber se tem desconto para a minha distribuidora.');
+  if(eb)ln.push('','⏳ Sou cliente '+o.dist+' e quero ser avisado quando o desconto mensal chegar.');
+  else if(cs)ln.push('','Quero saber se tem desconto para a minha distribuidora.');
   else ln.push('*Desconto:* '+dp+'%','','💰 *ECONOMIA ESTIMADA*','*Por mês:* '+brl(mensal),'*Em 12 meses:* '+brl(anual));
+  if(rci)ln.push('','🎁 Minha conta é a partir de '+brl0(C.minimoValoresAReceber||500)+' e também quero saber se tenho valores a receber.');
   if(C.mostrarMercadoLivre&&emp&&fat>=10000)ln.push('','🏭 Também quero avaliar o Mercado Livre de Energia para a empresa.');
   ln.push('','Quero saber mais!');
   $('wa').href=$('sWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(ln.join('\n'));
@@ -508,20 +533,22 @@ function calc(){
 
   // progresso
   const d1=!!st.uf,d2=!cs&&!(o.tipo==='faixa'&&!k),d3=fat>0;
+  {const qs=new URLSearchParams({uf:st.uf,dist:o.dist});if(fat)qs.set('valor',String(fat));if(emp)qs.set('perfil','empresa');if(origemCod)qs.set('o',origemCod);$('rcardL').href='/valores?'+qs}
   [['s1',d1],['s2',d2],['s3',d3]].forEach(([id,v])=>$(id).classList.toggle('done',v));
   const n=d1+d2+d3;$('fP').style.width=(n/3*100)+'%';$('fC').textContent=n+'/3';
-  $('fS').textContent=n===3?'Pronto! Veja sua economia '+(innerWidth>880?'ao lado.':'abaixo.'):cs?'Esta distribuidora é sob consulta: me chame no WhatsApp.':!d3?'Falta informar o valor da conta.':o.tipo==='faixa'&&!k?'Informe o consumo em kWh para a faixa certa.':'Leva menos de 1 minuto';
+  $('fS').textContent=n===3?'Pronto! Veja sua economia '+(innerWidth>880?'ao lado.':'abaixo.'):eb?o.dist+' ainda não tem desconto mensal.':cs?'Esta distribuidora é sob consulta: me chame no WhatsApp.':!d3?'Falta informar o valor da conta.':o.tipo==='faixa'&&!k?'Informe o consumo em kWh para a faixa certa.':'Leva menos de 1 minuto';
   document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===fat)));
-  $('sV').textContent=cs?'Sob consulta':brl0(anual);
+  $('sV').textContent=eb?'Em breve':cs?'Sob consulta':brl0(anual);
   calc.fat=fat;sbar();
 }
 
 function fill(){quick();$('fat').value=st.fat;$('kwh').value=st.kwh;$('rj').value=st.rj;ui();bars();calc()}
 
 // ---------- eventos ----------
-$('uf').addEventListener('change',e=>{st.uf=e.target.value;st.i=0;ui();calc();save()});
+$('uf').addEventListener('change',e=>{st.uf=e.target.value;st.i=0;st.f=0;ui();calc();save()});
 document.addEventListener('click',e=>{
-  const c=e.target.closest('[data-i]');if(c){st.i=+c.dataset.i;ui();calc();save();return}
+  const c=e.target.closest('[data-i]');if(c){st.i=+c.dataset.i;st.f=0;ui();calc();save();return}
+  const fb=e.target.closest('[data-f]');if(fb){st.f=+fb.dataset.f;ui();calc();save();return}
   const q=e.target.closest('[data-v]');if(q){st.fat=q.dataset.v;$('fat').value=st.fat;calc();save();return}
   const p=e.target.closest('[data-p]');if(p){st.p=p.dataset.p;quick();ui();calc();save()}
 });

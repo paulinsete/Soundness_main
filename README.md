@@ -1,6 +1,6 @@
 # Calculadora de economia na conta de luz
 
-Simulador para consultores de energia por assinatura (geração compartilhada). A pessoa escolhe estado e distribuidora, informa o valor médio da conta e vê a economia por mês, no ano e em 5 anos. Depois manda a simulação pronta para o seu WhatsApp ou vai direto para o seu link de indicação.
+Simulador para consultores da ELLO (energia por assinatura / geração compartilhada), no mesmo modelo usado pelos consultores da ELLO. A pessoa escolhe estado e distribuidora, informa o valor médio da conta e vê a economia por mês, no ano e em 5 anos. Depois manda a simulação pronta para o seu WhatsApp ou vai direto para o seu link de indicação.
 
 São só arquivos estáticos (HTML + JS): não há servidor, banco de dados nem custo de hospedagem.
 
@@ -8,19 +8,19 @@ São só arquivos estáticos (HTML + JS): não há servidor, banco de dados nem 
 |---|---|
 | `config.js` | **O único arquivo que você edita**: seus dados, fornecedores, links de indicação e tabela de descontos |
 | `index.html` | O simulador |
-| `cadastro.html` | Pré-cadastro que envia os dados do cliente para o seu WhatsApp |
+| `cadastro.html` | Cadastro do desconto + análise de valores a receber (abre em `/cadastro` e `/valores`); envia tudo para o seu WhatsApp |
 | `vercel.json` | Faz os links curtos (`/rj/gp`, `/rj/light/450/ind`) funcionarem na Vercel |
-| `GUIA.md` | Como se afiliar, como funciona a adesão do cliente e cuidados legais |
+| `GUIA.md` | **Plano completo:** comissões da ELLO, datas de pagamento, custos, comparação e passo a passo |
 
 ## 1. Configurar
 
 Abra `config.js` e troque:
 
-1. `consultor`: seu nome, título, WhatsApp (só números, com 55 e DDD) e Instagram.
+1. `consultor`: seu nome, título (ex.: "Consultor ELLO"), WhatsApp (só números, com 55 e DDD), Instagram e **código ELLO**.
 2. `site`: o endereço que a Vercel der ao seu site.
-3. `fornecedores.*.link`: o **link de indicação** que cada empresa libera no portal de parceiro. É ele que registra o cliente no seu nome e gera a sua comissão. Enquanto estiver vazio, o botão "quero aderir" leva para o pré-cadastro no WhatsApp.
-4. `estados`: a tabela de descontos oficial do fornecedor. **Os percentuais que estão lá agora são provisórios.**
-5. `tabelaConfirmada: true`: só depois de colocar a tabela oficial. Isso tira o aviso amarelo da página.
+3. `linkCliente` e `linkConsultor`: troque `ELLO-000000` pelo seu código. O link de cliente aparece no fim do cadastro como opção de cadastro direto na ELLO.
+4. `estados`: tabela do painel de Cobertura da ELLO (dez/2026), com 19 estados e 50 opções. **Confira no seu painel** e atualize `dataTabela` sempre que mudar.
+5. Seções opcionais: `mostrarValoresAReceber` (cartão para contas a partir de R$ 500), `mostrarSejaConsultor` e `mostrarMercadoLivre`.
 
 ## 2. Publicar na Vercel (grátis)
 
@@ -43,8 +43,9 @@ O final do link diz de onde o cliente veio. Esse canal aparece na mensagem que c
 | `/rj/qr` | QR Code impresso (panfleto, adesivo) |
 | `/rj/cv` | Cartão de visita |
 | `/rj/fb`, `/rj/tk`, `/rj/yt`, `/rj/gg` | Facebook, TikTok, YouTube, Google |
-| `/rj/light/450` | Já abre com Light e conta de R$ 450 preenchidos |
-| `/rj/desperta/2000/emp` | Opção da Desperta, conta de R$ 2.000, perfil empresa |
+| `/rj/enel/450` | Já abre com Enel e conta de R$ 450 preenchidos |
+| `/mg/cemig2/2000/emp` | Cemig, usina 2, conta de R$ 2.000, perfil empresa |
+| `/valores` | Vai direto para o cadastro de valores a receber |
 
 O botão "Enviar para alguém" gera um link `.../ind` (indicação) com a simulação da pessoa.
 
