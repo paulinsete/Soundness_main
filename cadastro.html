@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pré-cadastro · Conta de luz com desconto</title>
+<meta name="theme-color" content="#0d3b3a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3b3a'/%3E%3Cpath d='M36 8 16 36h14l-4 20 22-30H34z' fill='%23f5c84c'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#10201f;--muted:#55706d;--line:#dfe8e6;--bg:#f4f8f7;--brand:#0d3b3a;--brand2:#13615d;--accent:#f5c84c;--bad:#b42318;--grad:linear-gradient(140deg,#0d3b3a 0%,#13615d 60%,#1a7a63 100%)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{background:var(--grad);color:#fff;padding:36px 0 70px}
+header a{color:#fff;opacity:.85;font-size:14px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 10px}
+h1 em{font-style:normal;color:var(--accent)}
+header p{opacity:.9;margin:0}
+.card{background:#fff;border-radius:18px;box-shadow:0 18px 40px -24px rgba(13,59,58,.45);padding:24px;margin-top:-44px}
+.sum{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:18px}
+.sum:empty{display:none}
+h2{font-size:18px;margin:22px 0 4px}
+h2:first-child{margin-top:0}
+.sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.f{margin-bottom:14px}
+.f label,.f legend{display:block;font-weight:700;font-size:15px;margin-bottom:6px;padding:0}
+.f fieldset{border:0;margin:0;padding:0}
+.inp,select{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.inp:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #8fd3c2;outline-offset:2px}
+.f .err{display:none;color:var(--bad);font-size:13px;margin-top:4px}
+.f.bad .inp,.f.bad select{border-color:var(--bad)}
+.f.bad .err{display:block}
+.rad{display:flex;gap:8px}
+.rad label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:700;margin:0}
+.rad input{accent-color:var(--brand2)}
+.rad label:has(input:checked){border-color:var(--brand2);background:#eef7f5}
+.alert{display:flex;gap:10px;background:#fff8e6;border:1px solid #f3e2ad;border-radius:12px;padding:12px 14px;font-size:14px;margin:8px 0 14px}
+.alert.no{background:#fdecea;border-color:#f6c5bf}
+.alert[hidden]{display:none}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:16px 0}
+.ck input{margin-top:4px;width:18px;height:18px;accent-color:var(--brand2);flex:none}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:12px;border:0;background:#25d366;color:#06301a;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none}
+.btn[aria-disabled=true]{opacity:.55}
+.btn.gh{background:var(--bg);color:var(--brand);margin-top:8px}
+.miss{color:var(--bad);font-size:14px;margin-top:8px;font-weight:600}
+.miss:empty{display:none}
+#done{display:none}
+#done.show{display:block}
+ol{padding-left:20px}
+ol li{margin-bottom:8px}
+.info{margin:28px 0 60px;font-size:14px;color:var(--muted)}
+.info h3{color:var(--ink);font-size:16px}
+.info ul{padding-left:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="/">← Voltar ao simulador</a>
+    <h1>Seu pré-cadastro para a <em>conta de luz com desconto</em></h1>
+    <p>Preencha seus dados. Eles vão direto para a conversa comigo no WhatsApp, e eu cuido da sua adesão com o fornecedor.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <form id="form" novalidate>
+      <div class="sum" id="sum"></div>
+
+      <h2>Seus dados</h2>
+      <p class="sub">Os dados do <b>titular</b> da conta de energia (o nome que aparece na fatura).</p>
+      <div class="f" id="fNome"><label for="nome">Nome completo</label><input class="inp" id="nome" autocomplete="name"><div class="err">Digite o nome completo.</div></div>
+      <div class="f" id="fCel"><label for="cel">Celular com DDD</label><input class="inp" id="cel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999"><div class="err">Confira o número com DDD.</div></div>
+      <div class="f" id="fMail"><label for="mail">E-mail</label><input class="inp" id="mail" type="email" autocomplete="email"><div class="err">Confira o e-mail.</div></div>
+      <div class="f" id="fCid"><label for="cid">Cidade</label><input class="inp" id="cid" autocomplete="address-level2"><div class="err">Informe a cidade.</div></div>
+
+      <h2>Sua conta de luz</h2>
+      <p class="sub">Para eu confirmar se a sua conta pode entrar.</p>
+      <div class="f" id="fTit"><fieldset><legend>Você é o titular da conta?</legend><div class="rad"><label><input type="radio" name="tit" value="Sim">Sim</label><label><input type="radio" name="tit" value="Não">Não</label></div></fieldset><div class="err">Responda esta pergunta.</div></div>
+      <div class="alert" id="aTit" hidden>A adesão precisa ser feita pelo titular da conta. Se a conta está no nome de outra pessoa, peça para ela preencher, ou me chame que eu explico como trocar a titularidade.</div>
+      <div class="f" id="fDeb"><fieldset><legend>Tem débitos em aberto na conta de luz?</legend><div class="rad"><label><input type="radio" name="deb" value="Sim">Sim</label><label><input type="radio" name="deb" value="Não">Não</label></div></fieldset><div class="err">Responda esta pergunta.</div></div>
+      <div class="alert no" id="aDeb" hidden>Em geral, contas com débito precisam ser quitadas antes da adesão. Envie mesmo assim que eu verifico o seu caso.</div>
+      <div class="f" id="fSol"><fieldset><legend>Já tem placas solares no imóvel?</legend><div class="rad"><label><input type="radio" name="sol" value="Sim">Sim</label><label><input type="radio" name="sol" value="Não">Não</label></div></fieldset><div class="err">Responda esta pergunta.</div></div>
+      <div class="f" id="fSoc"><fieldset><legend>A conta tem tarifa social (baixa renda)?</legend><div class="rad"><label><input type="radio" name="soc" value="Sim">Sim</label><label><input type="radio" name="soc" value="Não">Não</label></div></fieldset><div class="err">Responda esta pergunta.</div></div>
+      <div class="alert no" id="aSoc" hidden>Contas com placas solares ou tarifa social normalmente não são aceitas pelos fornecedores. Envie mesmo assim que eu confirmo.</div>
+
+      <div class="alert">📎 Deixe separada a <b>&nbsp;última conta de luz em PDF&nbsp;</b> e um documento com foto. Você vai enviá-los no WhatsApp logo depois.</div>
+
+      <label class="ck"><input type="checkbox" id="lgpd"> <span>Autorizo o uso destes dados somente para a análise e a adesão ao desconto na conta de luz.</span></label>
+      <button class="btn" id="send" type="submit" aria-disabled="true">Enviar pelo WhatsApp</button>
+      <div class="miss" id="miss" role="status"></div>
+    </form>
+
+    <div id="done">
+      <h2>Quase lá!</h2>
+      <p>Envie a mensagem que abriu no WhatsApp e, em seguida, mande também na conversa:</p>
+      <ol>
+        <li>A <b>última conta de luz em PDF</b> (ou foto nítida da conta inteira)</li>
+        <li>Documento com foto: CNH, CIN ou RG</li>
+        <li>Se for empresa: o cartão CNPJ</li>
+      </ol>
+      <a class="btn" id="docs" target="_blank" rel="noopener">Abrir conversa para enviar os documentos</a>
+      <button class="btn gh" type="button" id="again">Corrigir meus dados</button>
+    </div>
+  </div>
+
+  <div class="info">
+    <h3>Informações importantes</h3>
+    <ul>
+      <li>A adesão é feita pelo titular, direto com o fornecedor de energia, por assinatura digital.</li>
+      <li>Antes de assinar, você recebe a proposta com o desconto exato, a fidelidade (se houver) e as regras de cancelamento.</li>
+      <li>Os primeiros créditos costumam aparecer em até 90 dias.</li>
+      <li>Seus dados não ficam salvos neste site: eles vão direto para a conversa no WhatsApp.</li>
+    </ul>
+    <p id="ft"></p>
+  </div>
+</main>
+
+<script src="/config.js"></script>
+<script>
+(()=>{
+const C=window.CONFIG,$=id=>document.getElementById(id);
+const WA=String(C.consultor.whatsapp||'').replace(/\D/g,''),NOME=C.consultor.nome||'',PN=NOME.split(' ')[0];
+const ORIG={gp:'pelo grupo do WhatsApp',grupo:'pelo grupo do WhatsApp',wa:'pelo WhatsApp',whatsapp:'pelo WhatsApp',st:'pelo seu status do WhatsApp',status:'pelo seu status do WhatsApp',ig:'pelo seu Instagram',insta:'pelo seu Instagram',instagram:'pelo seu Instagram',ind:'por indicação',indicacao:'por indicação',cv:'pelo seu cartão de visita',cartao:'pelo seu cartão de visita',qr:'pelo QR Code',qrcode:'pelo QR Code',fb:'pelo Facebook',facebook:'pelo Facebook',gg:'pelo Google',google:'pelo Google',tk:'pelo TikTok',tiktok:'pelo TikTok',yt:'pelo YouTube',youtube:'pelo YouTube'};
+const q=new URLSearchParams(location.search);
+let oc=(q.get('o')||q.get('origem')||'').toLowerCase();
+if(!ORIG[oc]){try{oc=sessionStorage.getItem('calc-origem')||''}catch(e){oc=''}}
+const origem=ORIG[oc]||'';
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const sim={uf:q.get('uf')||'',dist:q.get('dist')||'',forn:q.get('forn')||'',valor:parseFloat(q.get('valor'))||0,emp:q.get('perfil')==='empresa'};
+$('ft').textContent=NOME+(C.consultor.titulo?' · '+C.consultor.titulo:'');
+if(sim.dist){const s=$('sum');s.textContent='Simulação: '+sim.dist+(sim.uf?' ('+sim.uf+')':'')+(sim.forn?' · '+sim.forn:'')+(sim.valor?' · conta média de '+brl(sim.valor):'')+(sim.emp?' · empresa':'')}
+
+const maskTel=e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);let v=d.length>2?'('+d.slice(0,2)+') '+d.slice(2):d.length?'('+d:'';if(d.length>6)v='('+d.slice(0,2)+') '+d.slice(2,d.length===11?7:6)+'-'+d.slice(d.length===11?7:6);e.target.value=v};
+$('cel').addEventListener('input',maskTel);
+const radio=n=>(document.querySelector('input[name='+n+']:checked')||{}).value||'';
+const cl=t=>t.trim().replace(/\s+/g,' ');
+const chk={
+  fNome:()=>cl($('nome').value).split(' ').filter(w=>w.length>1).length>=2,
+  fCel:()=>{const d=$('cel').value.replace(/\D/g,'');return d.length===10||d.length===11},
+  fMail:()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('mail').value.trim()),
+  fCid:()=>cl($('cid').value).length>=2,
+  fTit:()=>!!radio('tit'),fDeb:()=>!!radio('deb'),fSol:()=>!!radio('sol'),fSoc:()=>!!radio('soc'),
+};
+function alerts(){$('aTit').hidden=radio('tit')!=='Não';$('aDeb').hidden=radio('deb')!=='Sim';$('aSoc').hidden=!(radio('sol')==='Sim'||radio('soc')==='Sim')}
+function missing(){const m=[],b=Object.keys(chk).filter(id=>!chk[id]()).length;if(b)m.push(b===1?'1 dado a preencher':b+' dados a preencher');if(!$('lgpd').checked)m.push('a autorização de uso dos dados');return m}
+function upd(){alerts();const m=missing();$('send').setAttribute('aria-disabled',m.length?'true':'false');if(!m.length)$('miss').textContent=''}
+for(const id in chk){const f=$(id);f.querySelectorAll('input').forEach(el=>{
+  ['input','change'].forEach(ev=>el.addEventListener(ev,()=>{if(f.classList.contains('bad')&&chk[id]())f.classList.remove('bad');upd()}));
+  if(el.type!=='radio')el.addEventListener('blur',()=>{if(el.value.trim())f.classList.toggle('bad',!chk[id]())})})}
+$('lgpd').addEventListener('change',upd);upd();
+
+function msg(){
+  const L=(k,x)=>'*'+k+':* '+x;
+  const out=['Olá, '+PN+'! '+(origem?'Cheguei '+origem+' e quero':'Quero')+' fazer meu pré-cadastro para o desconto na conta de luz.',''];
+  if(sim.dist){out.push('⚡ *SIMULAÇÃO*',L('Distribuidora',sim.dist+(sim.uf?' ('+sim.uf+')':'')));if(sim.forn)out.push(L('Fornecedor',sim.forn));if(sim.valor)out.push(L('Conta média',brl(sim.valor)));out.push(L('Perfil',sim.emp?'Empresa':'Residência'),'')}
+  out.push('👤 *DADOS DO TITULAR*',L('Nome',cl($('nome').value)),L('Celular',$('cel').value.trim()),L('E-mail',$('mail').value.trim().toLowerCase()),L('Cidade',cl($('cid').value)),'',
+    '📋 *SITUAÇÃO DA CONTA*',L('É o titular',radio('tit')),L('Débitos em aberto',radio('deb')),L('Placas solares',radio('sol')),L('Tarifa social',radio('soc')),'',
+    '📎 *VOU ENVIAR NESTA CONVERSA*','1. Última conta de luz em PDF','2. Documento com foto (CNH, CIN ou RG)');
+  if(sim.emp)out.push('3. Cartão CNPJ');
+  return out.join('\n');
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();
+  const m=missing();
+  if(m.length){for(const id in chk)$(id).classList.toggle('bad',!chk[id]());$('miss').textContent='Falta: '+m.join(', ')+'.';const f=document.querySelector('.f.bad');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});return}
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg()),'_blank');
+  $('form').style.display='none';$('done').classList.add('show');$('done').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('docs').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Seguem a conta de luz (PDF) e o documento para o meu cadastro:');
+$('again').onclick=()=>{$('done').classList.remove('show');$('form').style.display='';scrollTo({top:0,behavior:'smooth'})};
+})();
+</script>
+</body>
+</html>

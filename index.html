@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto você economiza na conta de luz? · Simulador</title>
+<meta name="description" content="Simule em segundos quanto você economiza na conta de luz com energia solar compartilhada, sem obras e sem placas no telhado.">
+<meta name="theme-color" content="#0d3b3a">
+<meta property="og:title" content="Quanto você economiza na conta de luz?">
+<meta property="og:description" content="Simulação gratuita e na hora: economia por mês, no ano e em 5 anos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3b3a'/%3E%3Cpath d='M36 8 16 36h14l-4 20 22-30H34z' fill='%23f5c84c'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#10201f;--muted:#55706d;--line:#dfe8e6;--bg:#f4f8f7;--card:#fff;
+  --brand:#0d3b3a;--brand2:#13615d;--accent:#f5c84c;--ok:#1e9e6a;--warn:#b5560f;
+  --grad:linear-gradient(140deg,#0d3b3a 0%,#13615d 60%,#1a7a63 100%);
+  --r:18px;--sh:0 18px 40px -24px rgba(13,59,58,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* topo */
+.top{background:var(--brand);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px}
+.logo small{display:block;font-weight:500;font-size:12px;opacity:.75}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.who b{display:block;font-size:14px}.who small{display:block;font-size:12px;opacity:.75}
+.lk{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);text-decoration:none;font-size:13px;font-weight:700}
+.lk:hover{background:rgba(255,255,255,.2)}
+
+.prov{background:#fff4d6;border-bottom:1px solid #f0dfa8;color:#6b4d00;font-size:14px}
+.prov .wrap{padding-top:10px;padding-bottom:10px}
+
+/* hero */
+.hero{background:var(--grad);color:#fff;padding:48px 0 64px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 14px;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{max-width:56ch;font-size:18px;opacity:.9;margin:0 0 24px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:14px;border:0;background:var(--accent);color:var(--brand);font-weight:800;text-decoration:none;cursor:pointer;font-size:16px}
+.cta:hover{filter:brightness(1.05)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px}
+.stats b{display:block;font-size:26px;letter-spacing:-.01em}
+.stats span{font-size:14px;opacity:.8}
+
+/* simulador */
+.sim{margin-top:-36px;display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+@media(max-width:880px){.sim{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:24px}
+.fh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.fh h2{margin:0;font-size:22px}
+.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.fs{font-size:13px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:5px;border-radius:12px;margin:16px 0 6px}
+.seg button{border:0;background:transparent;padding:10px;border-radius:9px;font-weight:700;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--brand);box-shadow:0 2px 8px -4px rgba(0,0,0,.3)}
+.step{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.step h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:17px}
+.step h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px;color:var(--brand2);flex:none}
+.step.done h3 i{background:var(--ok);color:#fff}
+select,.inp{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+select:focus,.inp:focus,button:focus-visible,a:focus-visible{outline:3px solid #8fd3c2;outline-offset:2px}
+.money{position:relative}
+.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}
+.money .inp{padding-left:44px;font-size:20px;font-weight:800}
+.unit{position:relative}.unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer}
+.chip small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.chip b{font-size:15px}
+.chip .pc{font-weight:800;color:var(--brand2);white-space:nowrap}
+.chip .pc i{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);margin-right:2px}
+.chip[aria-pressed=true]{border-color:var(--brand2);background:#eef7f5;box-shadow:inset 0 0 0 1px var(--brand2)}
+.chip.cs .pc{color:var(--muted);font-size:13px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.quick button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;cursor:pointer}
+.quick button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.cond{margin-top:12px;font-size:14px;background:var(--bg);border-radius:12px;padding:12px 14px;color:#2c4442}
+.cond b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+.warn{color:var(--warn);font-size:14px;font-weight:600;margin-top:10px}
+.warn:empty{display:none}
+.tip{margin-top:14px;border-radius:12px;padding:14px;background:#fff8e6;border:1px solid #f3e2ad;font-size:14px}
+.tip b{display:block}
+
+/* resultado */
+.res{background:var(--grad);color:#fff;position:sticky;top:16px}
+@media(max-width:880px){.res{position:static}}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.res .lbl{margin:16px 0 0;opacity:.85;font-size:15px}
+.big{font-size:clamp(36px,6vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
+.cap{font-size:14px;opacity:.85;margin:4px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.kpi{background:rgba(255,255,255,.1);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.8}
+.cmp{margin-top:18px;display:grid;gap:8px;font-size:14px}
+.bar{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center}
+.bar div{height:12px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar div i{display:block;height:100%;border-radius:9px;background:#fff;opacity:.55;transition:width .4s}
+.bar.e div i{background:var(--accent);opacity:1}
+.five{margin-top:18px;padding:14px;border-radius:12px;background:rgba(0,0,0,.15);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.five b{font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
+.five small{display:block;opacity:.75;font-size:12px}
+.acts{display:grid;gap:8px;margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:12px;font-weight:800;text-decoration:none;border:0;cursor:pointer;padding:10px 16px;text-align:center}
+.btn.wa{background:#25d366;color:#06301a}
+.btn.go{background:var(--accent);color:var(--brand)}
+.btn.gh{background:rgba(255,255,255,.12);color:#fff}
+.fine{font-size:12px;opacity:.75;text-align:center;margin:10px 0 0}
+.wait{margin-top:12px;font-size:14px;background:rgba(255,255,255,.1);padding:10px 12px;border-radius:10px}
+
+/* seções */
+section.blk{padding:56px 0 0}
+.blk h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;margin:0 0 6px}
+.blk .sub{color:var(--muted);margin:0 0 22px}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:180px;padding-top:24px}
+.months .m{position:relative;height:100%;display:flex;align-items:flex-end}
+.months .m i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(#1a7a63,#13615d);transition:height .4s}
+.months .m b{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;color:var(--brand2)}
+.ml{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.tot td{font-weight:800;border-bottom:0}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+@media(max-width:880px){.two{grid-template-columns:1fr}}
+.rj{display:flex;align-items:center;gap:10px;margin:14px 0}
+.rj .unit{width:110px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:880px){.steps{grid-template-columns:1fr 1fr}}
+.steps .card{box-shadow:none;border:1px solid var(--line)}
+.steps b{display:block;color:var(--brand2);font-size:13px}
+.steps h3{margin:4px 0;font-size:18px}
+.steps p{margin:0;color:var(--muted);font-size:14px}
+.note{margin-top:14px;color:var(--muted);font-size:14px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--brand2);font-weight:800}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 14px;color:#2c4442}
+.join{background:var(--grad);color:#fff;border-radius:22px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.join h2{margin:0}
+.join p{margin:6px 0 0;opacity:.85}
+footer{margin-top:56px;padding:28px 0 110px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer b{color:var(--ink)}
+/* barra fixa no celular */
+.sbar{position:fixed;left:8px;right:8px;bottom:8px;z-index:20;background:var(--brand);color:#fff;border-radius:16px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:10px;transform:translateY(140%);transition:transform .3s;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.sbar.on{transform:none}
+.sbar small{display:block;font-size:12px;opacity:.8}
+.sbar b{font-size:20px;color:var(--accent)}
+.sbar a,.sbar button{margin-left:auto;min-height:44px;padding:8px 14px;border-radius:10px;border:0;font-weight:800;cursor:pointer}
+.sbar a{background:#25d366;color:#06301a;text-decoration:none;display:flex;align-items:center;margin-left:0}
+.sbar button{background:rgba(255,255,255,.15);color:#fff}
+@media(min-width:881px){.sbar{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#13615d"/><path d="M36 8 16 36h14l-4 20 22-30H34z" fill="#f5c84c"/></svg>
+      <div>Simulador de economia<small>Conta de luz com desconto</small></div>
+    </div>
+    <div class="who">
+      <div class="av" id="ini">--</div>
+      <div><b id="cNome"></b><small id="cTit"></small></div>
+      <a class="lk" id="cWa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="lk" id="cIg" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</header>
+
+<div class="prov" id="prov" hidden><div class="wrap"><b>Atenção:</b> os percentuais desta página ainda são provisórios. Peça a sua análise no WhatsApp para receber o valor exato.</div></div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="pill">Simulação gratuita, resultado na hora</span>
+    <h1>Descubra quanto você <em>economiza</em> na conta de luz</h1>
+    <p>Escolha o estado e a distribuidora, informe o valor médio da conta e veja a economia por mês, no ano e em 5 anos. Sem obras e sem placas no telhado.</p>
+    <a class="cta" href="#simular">Simular minha economia ↓</a>
+    <div class="stats">
+      <div><b id="stMax">–</b><span>de desconto</span></div>
+      <div><b id="stUf">–</b><span>atendidos</span></div>
+      <div><b>5 anos</b><span>de projeção</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="sim" id="simular">
+    <form class="card" id="f" novalidate>
+      <div class="fh"><h2>Simule em 3 passos</h2><span class="fs" id="fC">0/3</span></div>
+      <div class="prog"><i id="fP"></i></div>
+      <div class="fs" id="fS">Leva menos de 1 minuto</div>
+
+      <div class="seg" role="group" aria-label="Tipo de imóvel">
+        <button type="button" data-p="casa">Minha casa</button>
+        <button type="button" data-p="empresa">Minha empresa</button>
+      </div>
+
+      <div class="step" id="s1">
+        <h3><i>1</i>Onde fica o imóvel?</h3>
+        <label class="sr" for="uf">Estado</label>
+        <select id="uf"></select>
+      </div>
+
+      <div class="step" id="s2">
+        <h3><i>2</i>Qual é a sua distribuidora?</h3>
+        <p class="hint" style="margin:-6px 0 10px">Está escrito no topo da sua conta de luz.</p>
+        <div class="chips" id="dist"></div>
+        <div class="cond" id="cond"></div>
+      </div>
+
+      <div class="step" id="s3">
+        <h3><i>3</i>Valor médio da conta de luz</h3>
+        <div class="money"><span>R$</span><label class="sr" for="fat">Valor médio da conta</label><input class="inp" id="fat" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
+        <div class="quick" id="quick"></div>
+        <p class="hint">Use a média dos últimos meses, do histórico da fatura.</p>
+        <div id="kwhBox" hidden style="margin-top:14px">
+          <label for="kwh" style="font-weight:700;font-size:15px">Consumo médio em kWh</label>
+          <div class="unit" style="margin-top:6px"><input class="inp" id="kwh" inputmode="numeric" autocomplete="off" placeholder="Ex.: 250"><span>kWh</span></div>
+          <p class="hint" id="kwhH"></p>
+        </div>
+        <div class="warn" id="warn" role="status"></div>
+        <div class="tip" id="mlv" hidden><b>Conta empresarial alta?</b>Sua empresa pode ter condições ainda melhores no Mercado Livre de Energia. Ao enviar a simulação, eu avalio para você.</div>
+      </div>
+    </form>
+
+    <aside class="card res" aria-live="polite">
+      <span class="tag" id="tag"><i></i>–</span>
+      <p class="lbl" id="who">Sua economia estimada em 12 meses</p>
+      <div class="big" id="anual">R$ 0,00</div>
+      <p class="cap" id="cap">Informe o valor médio da conta para calcular</p>
+      <div class="kpis">
+        <div class="kpi"><b id="kM">R$ 0</b><span>por mês</span></div>
+        <div class="kpi"><b id="kN">R$ 0</b><span>nova conta média</span></div>
+        <div class="kpi"><b id="kC">0</b><span>contas “grátis” por ano</span></div>
+      </div>
+      <div class="cmp">
+        <div class="bar"><span>Conta hoje</span><div><i id="bNow" style="width:100%"></i></div><b id="vNow">R$ 0</b></div>
+        <div class="bar e"><span>Com desconto</span><div><i id="bNew" style="width:100%"></i></div><b id="vNew">R$ 0</b></div>
+      </div>
+      <div class="five"><div>Em 5 anos, você economiza<small>sem contar reajustes da tarifa</small></div><b id="k5">R$ 0</b></div>
+      <div class="wait" id="wait" hidden></div>
+      <div class="acts">
+        <a class="btn wa" id="wa" target="_blank" rel="noopener">Enviar minha simulação no WhatsApp</a>
+        <a class="btn go" id="cad">Já decidi: quero aderir</a>
+        <button class="btn gh" type="button" id="shr">Enviar para alguém</button>
+      </div>
+      <p class="fine">Simulação gratuita e sem compromisso. Seus dados ficam só no seu aparelho.</p>
+    </aside>
+  </div>
+
+  <section class="blk">
+    <h2>A economia cresce mês a mês</h2>
+    <p class="sub">Total acumulado no seu bolso ao fim de cada mês.</p>
+    <div class="two">
+      <div class="card">
+        <div class="months" id="mo"></div>
+        <div class="ml" id="ml"></div>
+      </div>
+      <div class="card">
+        <b>Em 5 anos</b>
+        <div class="rj"><label for="rj">Reajuste anual da tarifa</label><div class="unit"><input class="inp" id="rj" inputmode="decimal" value="0"><span>%</span></div></div>
+        <table><thead><tr><th>Ano</th><th>No ano</th><th>Acumulado</th></tr></thead><tbody id="tb"></tbody></table>
+        <p class="note" id="pj"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="como">
+    <h2>Como funciona</h2>
+    <p class="sub">Da usina ao crédito na sua fatura, em 4 passos.</p>
+    <div class="steps">
+      <div class="card"><b>01</b><h3>Usina</h3><p>Fazendas solares geram energia e injetam na rede da distribuidora.</p></div>
+      <div class="card"><b>02</b><h3>Créditos</h3><p>A energia vira créditos em kWh, divididos entre os participantes.</p></div>
+      <div class="card"><b>03</b><h3>Sua conta</h3><p>Os créditos abatem o seu consumo e a conta da distribuidora cai.</p></div>
+      <div class="card"><b>04</b><h3>Economia</h3><p>Você paga pelos créditos com desconto e economiza todo mês.</p></div>
+    </div>
+    <p class="note">Sem obras e sem instalação de painéis no imóvel. Geração compartilhada conforme a Lei 14.300/2022 e as regras da ANEEL.</p>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>Dúvidas frequentes</h2>
+    <p class="sub">O que as pessoas mais perguntam antes de aderir.</p>
+    <details><summary>Preciso instalar alguma coisa?</summary><p>Não. A energia é gerada em usinas fora do seu imóvel e chega como crédito na conta de luz. Nada muda na sua casa ou empresa.</p></details>
+    <details><summary>Vou deixar de ser cliente da distribuidora?</summary><p>Não. A distribuidora continua levando a energia até você e mandando a conta, só que menor. Dependendo do fornecedor, você recebe uma fatura única ou duas faturas (a da distribuidora e a dos créditos).</p></details>
+    <details><summary>O desconto vale sobre a conta inteira?</summary><p>Não exatamente. O desconto incide sobre a energia compensada pelos créditos. A taxa mínima da rede (custo de disponibilidade), a iluminação pública e parte dos impostos continuam sendo cobradas. Por isso a economia real pode ficar um pouco abaixo da simulação. O valor exato vem na proposta, antes de você assinar.</p></details>
+    <details><summary>Quando começo a economizar?</summary><p>Depois da adesão, o fornecedor cadastra você junto à distribuidora. Os primeiros créditos costumam aparecer em até 90 dias, conforme o ciclo de leitura da sua conta.</p></details>
+    <details><summary>Tem fidelidade ou multa?</summary><p>Depende do fornecedor e da opção escolhida. Algumas não têm fidelidade, outras pedem 12 meses ou aviso prévio para cancelar. Todas as condições aparecem na proposta e no termo de adesão.</p></details>
+    <details><summary>Quem não pode participar?</summary><p>Em geral, ficam de fora contas com débitos em aberto, tarifa social/baixa renda e quem já tem placas solares. O titular da conta é quem faz a adesão.</p></details>
+    <details><summary>Quanto custa para aderir?</summary><p>Nada. Não há taxa de adesão nem investimento. Você só paga pelos créditos que receber, já com desconto.</p></details>
+  </section>
+
+  <section class="blk" id="consultor" hidden>
+    <div class="join">
+      <div><h2>Seja consultor</h2><p>Gere renda indicando energia com desconto para casas e empresas. Eu te explico como funciona, sem compromisso.</p></div>
+      <a class="cta" id="joinL" target="_blank" rel="noopener">Quero ser consultor</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Sobre a simulação.</b> Estimativa feita sobre o valor médio da fatura e o desconto oferecido para cada distribuidora (tabela de <span id="dt"></span>). O valor real varia com o consumo, as bandeiras tarifárias, a taxa mínima, a iluminação pública e as regras da distribuidora. Não é proposta comercial; condições sujeitas à análise e aprovação do fornecedor.</p>
+    <p id="fForn"></p>
+    <p><b id="fNome"></b> · <span id="fTit"></span></p>
+  </div>
+</footer>
+
+<div class="sbar" id="sbar" aria-hidden="true">
+  <div><small>Economia em 12 meses</small><b id="sV">R$ 0</b></div>
+  <button type="button" id="sGo" tabindex="-1">Ver</button>
+  <a id="sWa" target="_blank" rel="noopener" tabindex="-1">WhatsApp</a>
+</div>
+
+<script src="/config.js"></script>
+<script>
+(()=>{
+const C=window.CONFIG, $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const brl0=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const num=s=>{s=String(s??'').trim().replace(/[^\d,.-]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isFinite(n)&&n>0?n:0};
+const nrm=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const E=C.estados, UFS=Object.keys(E).sort((a,b)=>E[a].nome.localeCompare(E[b].nome,'pt'));
+const F=C.fornecedores||{};
+const WA=String(C.consultor.whatsapp||'').replace(/\D/g,'');
+const NOME=C.consultor.nome||'';
+const MES=12;
+
+// ---------- dados do consultor ----------
+$('cNome').textContent=$('fNome').textContent=NOME;
+$('cTit').textContent=$('fTit').textContent=C.consultor.titulo||'';
+$('ini').textContent=NOME.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'--';
+$('cWa').href='https://wa.me/'+WA;
+if(C.consultor.instagram){$('cIg').href='https://instagram.com/'+encodeURIComponent(C.consultor.instagram)}else $('cIg').hidden=true;
+$('prov').hidden=!!C.tabelaConfirmada;
+$('dt').textContent=C.dataTabela||'';
+{const fs=Object.values(F).map(f=>f.nome).filter(Boolean);$('fForn').textContent=fs.length?'Fornecedores parceiros: '+fs.join(', ')+'.':''}
+if(C.mostrarSejaConsultor){$('consultor').hidden=false;$('joinL').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, '+NOME.split(' ')[0]+'! Vi o simulador e quero saber como ser consultor.')}
+
+// ---------- percentuais ----------
+function pctMax(o){return o.tipo==='consulta'?0:o.tipo==='faixa'?Math.max(...o.faixas.map(f=>f[1])):o.desconto}
+function pctOf(o,k){
+  if(o.tipo==='consulta')return 0;
+  if(o.tipo==='faixa'){if(!k)return o.desconto;let p=0;for(const [min,v] of o.faixas)if(k>=min)p=v;return p}
+  return o.desconto;
+}
+const maxUf=u=>Math.max(0,...E[u].opcoes.map(pctMax));
+$('stMax').textContent='Até '+Math.max(0,...UFS.map(maxUf))+'%';
+$('stUf').textContent=UFS.length+(UFS.length>1?' estados':' estado');
+$('uf').innerHTML=UFS.map(u=>`<option value="${u}">${esc(E[u].nome)} (${u})${maxUf(u)?' · até '+maxUf(u)+'%':''}</option>`).join('');
+
+// ---------- estado da página ----------
+let st={uf:UFS[0],i:0,fat:'',kwh:'',rj:'0',p:'casa'};
+try{const s=JSON.parse(localStorage.getItem('calc-luz-v1')||'null');if(s&&E[s.uf])st={...st,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem('calc-luz-v1',JSON.stringify(st))}catch(e){}};
+
+// origem do contato (para saber qual canal trouxe o cliente)
+const ORIG={gp:'pelo grupo do WhatsApp',grupo:'pelo grupo do WhatsApp',wa:'pelo WhatsApp',whatsapp:'pelo WhatsApp',st:'pelo seu status do WhatsApp',status:'pelo seu status do WhatsApp',ig:'pelo seu Instagram',insta:'pelo seu Instagram',instagram:'pelo seu Instagram',ind:'por indicação',indicacao:'por indicação',cv:'pelo seu cartão de visita',cartao:'pelo seu cartão de visita',qr:'pelo QR Code',qrcode:'pelo QR Code',fb:'pelo Facebook',facebook:'pelo Facebook',gg:'pelo Google',google:'pelo Google',tk:'pelo TikTok',tiktok:'pelo TikTok',yt:'pelo YouTube',youtube:'pelo YouTube'};
+
+// Links curtos: /rj/gp · /rj/light/450 · /rj/light/2000/emp/ind · ?uf=RJ&dist=light&valor=450&perfil=empresa&origem=ig
+const Q=new URLSearchParams(location.search);
+{
+  const P=location.pathname.split('/').filter(Boolean).map(decodeURIComponent).filter(x=>!/\.html?$/.test(x));
+  let uf=false;
+  for(const x of P){const y=nrm(x);
+    if(!uf&&/^[a-z]{2}$/i.test(x)&&E[x.toUpperCase()]){Q.set('uf',x);uf=true}
+    else if(/^\d+([.,]\d+)?$/.test(x))Q.set('valor',x);
+    else if(y==='emp'||y==='empresa')Q.set('perfil','empresa');
+    else if(ORIG[y])Q.set('origem',y);
+    else if(uf&&y)Q.set('dist',y);
+  }
+  const u=(Q.get('uf')||'').toUpperCase();if(E[u]&&u!==st.uf){st.uf=u;st.i=0}
+  const ds=nrm(Q.get('dist'));if(ds){const i=E[st.uf].opcoes.findIndex(o=>nrm(o.dist).startsWith(ds)||nrm(o.forn).startsWith(ds));if(i>=0)st.i=i}
+  const v=Q.get('valor');if(v&&num(v))st.fat=String(v).replace('.',',');
+  const pf=nrm(Q.get('perfil'));if(pf==='empresa'||pf==='casa')st.p=pf;
+}
+let origem='',origemCod='';
+{const o=nrm(Q.get('origem')||Q.get('utm_source'));
+ if(ORIG[o]){origem=ORIG[o];origemCod=o;try{sessionStorage.setItem('calc-origem',o)}catch(e){}}
+ else{try{const s=sessionStorage.getItem('calc-origem');if(ORIG[s]){origem=ORIG[s];origemCod=s}}catch(e){}}}
+
+const cur=()=>{const l=E[st.uf].opcoes;if(st.i>=l.length)st.i=0;return l[st.i]};
+
+// ---------- número animado ----------
+const tw=new Map();
+function count(el,to,fmt){
+  const p=tw.get(el),from=p?p.v:0;if(p&&p.raf)cancelAnimationFrame(p.raf);
+  const o={v:to,raf:0};tw.set(el,o);
+  if(reduce||from===to){el.textContent=fmt(to);return}
+  const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)o.raf=requestAnimationFrame(step)};
+  o.raf=requestAnimationFrame(step);
+}
+
+// ---------- interface ----------
+function condTxt(o){
+  const t=[];
+  if(o.tipo==='faixa')t.push('Desconto por faixa de consumo: '+o.faixas.map((f,i)=>{const nx=o.faixas[i+1];return f[1]+'% ('+(nx?f[0]+' a '+(nx[0]-1)+' kWh':'acima de '+f[0].toLocaleString('pt-BR')+' kWh')+')'}).join(', ')+'.');
+  if(o.minKwh)t.push('Consumo mínimo de '+o.minKwh+' kWh.');
+  if(o.minConta)t.push('Conta acima de '+brl0(o.minConta)+'.');
+  if(o.fidelidade)t.push('Fidelidade: '+o.fidelidade+'.');
+  if(o.condicoes)t.push(o.condicoes);
+  return t.join(' ')||'Condições conforme o fornecedor.';
+}
+function ui(){
+  $('uf').value=st.uf;
+  const l=E[st.uf].opcoes;
+  $('dist').innerHTML=l.map((o,i)=>{
+    const fn=o.forn&&F[o.forn]?F[o.forn].nome:'';
+    const pc=o.tipo==='consulta'?'sob consulta':(o.tipo==='faixa'?'<i>até</i>':'')+pctMax(o)+'%';
+    return `<button type="button" class="chip${o.tipo==='consulta'?' cs':''}" data-i="${i}" aria-pressed="${i===st.i}"><span><b>${esc(o.dist)}</b><small>${esc(fn||'Análise pelo WhatsApp')}</small></span><span class="pc">${pc}</span></button>`}).join('');
+  const o=cur();
+  $('cond').innerHTML='<b>Condições</b>'+esc(condTxt(o));
+  const needK=o.tipo==='faixa'||!!o.minKwh;
+  $('kwhBox').hidden=!needK;
+  $('kwhH').textContent=o.tipo==='faixa'?'O desconto muda conforme a faixa de consumo. O kWh aparece na sua conta.':o.minKwh?'Esta opção exige consumo mínimo de '+o.minKwh+' kWh.':'';
+  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===st.p)));
+}
+const QV={casa:[200,350,500,800,1200],empresa:[500,1000,2000,5000,10000]};
+function quick(){$('quick').innerHTML=QV[st.p].map(v=>`<button type="button" data-v="${v}">R$ ${v.toLocaleString('pt-BR')}</button>`).join('')}
+function bars(){
+  $('mo').innerHTML=Array.from({length:MES},(_,i)=>`<div class="m"><b id="mb${i}" style="bottom:calc(${(i+1)/MES*100}% + 4px)"></b><i style="height:${(i+1)/MES*100}%"></i></div>`).join('');
+  $('ml').innerHTML=Array.from({length:MES},(_,i)=>`<span>${i+1}</span>`).join('');
+}
+
+function shareURL(o,fat,emp){
+  const sg=[st.uf.toLowerCase()];
+  const l=E[st.uf].opcoes,nm=nrm(o.dist);
+  if(st.i>0&&l.findIndex(x=>nrm(x.dist)===nm)===st.i)sg.push(nm);
+  else if(st.i>0)sg.push(nrm(o.forn||o.dist));
+  if(fat)sg.push(String(Math.round(fat*100)/100).replace('.',','));
+  if(emp)sg.push('emp');
+  sg.push('ind');
+  return String(C.site||location.origin).replace(/\/+$/,'')+'/'+sg.join('/');
+}
+
+function calc(){
+  const o=cur(),fat=num(st.fat),k=num(st.kwh),r=num(st.rj)/100,emp=st.p==='empresa';
+  const cs=o.tipo==='consulta';
+  const w=[];
+  let dp=pctOf(o,k);
+  if(o.tipo==='faixa'&&k&&k<o.faixas[0][0]){w.push('A tabela por faixa começa em '+o.faixas[0][0]+' kWh.');dp=0}
+  if(o.tipo==='faixa'&&!k)w.push('Informe o consumo em kWh para aplicar a faixa certa. Usando '+o.desconto+'% por enquanto.');
+  if(o.minKwh&&k&&k<o.minKwh)w.push('Esta opção exige consumo mínimo de '+o.minKwh+' kWh.');
+  if(o.minConta&&fat&&fat<o.minConta)w.push('Esta opção exige conta acima de '+brl0(o.minConta)+'.');
+  $('warn').textContent=w.join(' ');
+  const d=dp/100,mensal=fat*d,anual=mensal*12,nova=fat-mensal,contas=fat?anual/fat:0;
+  const fn=o.forn&&F[o.forn]?F[o.forn].nome:'';
+
+  $('tag').innerHTML='<i></i>'+esc(st.uf+' · '+o.dist+(fn?' · '+fn:'')+(cs?' · sob consulta':' · '+dp+'%'));
+  $('who').textContent=emp?'Economia estimada da sua empresa em 12 meses':'Sua economia estimada em 12 meses';
+  if(cs){tw.delete($('anual'));$('anual').textContent='Sob consulta'}else count($('anual'),anual,brl);
+  $('cap').textContent=cs?'Ainda não tenho fornecedor cadastrado para esta distribuidora. Me chame que eu verifico para você.':fat?dp+'% de desconto sobre uma conta média de '+brl(fat):'Informe o valor médio da conta para calcular';
+  count($('kM'),mensal,brl0);count($('kN'),nova,brl0);
+  $('kC').textContent=contas.toLocaleString('pt-BR',{maximumFractionDigits:1});
+  const mx=Math.max(fat,1);$('bNew').style.width=(cs?100:nova/mx*100)+'%';
+  $('vNow').textContent=brl0(fat);$('vNew').textContent=cs?'–':brl0(nova);
+  if(cs){tw.delete($('k5'));$('k5').textContent='–'}else count($('k5'),anual*5,brl);
+  $('wait').hidden=cs||!fat;
+  $('wait').innerHTML='Cada mês sem o desconto são <b>'+brl(mensal)+'</b> que '+(emp?'saem do caixa da empresa.':'ficam com a distribuidora.');
+  $('mlv').hidden=!(C.mostrarMercadoLivre&&emp&&fat>=10000);
+
+  // gráfico e tabela
+  for(let i=0;i<MES;i++){const b=$('mb'+i);if(b)b.textContent=(i===2||i===5||i===8||i===11)&&mensal?brl0(mensal*(i+1)):''}
+  let acc=0,rows='';
+  for(let y=1;y<=5;y++){const e=anual*Math.pow(1+r,y-1);acc+=e;rows+=`<tr><td>Ano ${y}</td><td>${brl(e)}</td><td>${brl(acc)}</td></tr>`}
+  $('tb').innerHTML=rows+`<tr class="tot"><td>Total em 5 anos</td><td></td><td>${brl(acc)}</td></tr>`;
+  $('pj').textContent=r?'Com reajuste de '+(r*100).toLocaleString('pt-BR')+'% ao ano na tarifa, a economia em reais cresce junto.':'Sem reajuste de tarifa. Se a tarifa subir, a economia em reais sobe junto.';
+
+  // mensagem do WhatsApp
+  const ln=['Olá, '+NOME.split(' ')[0]+'! '+(origem?'Cheguei '+origem+' e fiz':'Fiz')+' a simulação na calculadora.','',
+    '⚡ *MINHA SIMULAÇÃO*','*Perfil:* '+(emp?'Empresa':'Residência'),'*Distribuidora:* '+o.dist+' ('+st.uf+')'];
+  if(fn)ln.push('*Fornecedor:* '+fn);
+  ln.push('*Conta média:* '+brl(fat));
+  if(k)ln.push('*Consumo:* '+k.toLocaleString('pt-BR')+' kWh');
+  if(cs)ln.push('','Quero saber se tem desconto para a minha distribuidora.');
+  else ln.push('*Desconto:* '+dp+'%','','💰 *ECONOMIA ESTIMADA*','*Por mês:* '+brl(mensal),'*Em 12 meses:* '+brl(anual));
+  if(C.mostrarMercadoLivre&&emp&&fat>=10000)ln.push('','🏭 Também quero avaliar o Mercado Livre de Energia para a empresa.');
+  ln.push('','Quero saber mais!');
+  $('wa').href=$('sWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(ln.join('\n'));
+
+  // botão de adesão: link de indicação do fornecedor, se houver; senão, pré-cadastro no WhatsApp
+  const lk=o.forn&&F[o.forn]&&F[o.forn].link;
+  const cad=$('cad');
+  if(lk){cad.href=lk;cad.target='_blank';cad.rel='noopener'}
+  else{const qs=new URLSearchParams({uf:st.uf,dist:o.dist});if(fn)qs.set('forn',fn);if(fat)qs.set('valor',String(fat));if(emp)qs.set('perfil','empresa');if(origemCod)qs.set('o',origemCod);cad.href='/cadastro?'+qs;cad.removeAttribute('target')}
+  window.__share=shareURL(o,fat,emp);
+
+  // progresso
+  const d1=!!st.uf,d2=!cs&&!(o.tipo==='faixa'&&!k),d3=fat>0;
+  [['s1',d1],['s2',d2],['s3',d3]].forEach(([id,v])=>$(id).classList.toggle('done',v));
+  const n=d1+d2+d3;$('fP').style.width=(n/3*100)+'%';$('fC').textContent=n+'/3';
+  $('fS').textContent=n===3?'Pronto! Veja sua economia '+(innerWidth>880?'ao lado.':'abaixo.'):cs?'Esta distribuidora é sob consulta: me chame no WhatsApp.':!d3?'Falta informar o valor da conta.':o.tipo==='faixa'&&!k?'Informe o consumo em kWh para a faixa certa.':'Leva menos de 1 minuto';
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===fat)));
+  $('sV').textContent=cs?'Sob consulta':brl0(anual);
+  calc.fat=fat;sbar();
+}
+
+function fill(){quick();$('fat').value=st.fat;$('kwh').value=st.kwh;$('rj').value=st.rj;ui();bars();calc()}
+
+// ---------- eventos ----------
+$('uf').addEventListener('change',e=>{st.uf=e.target.value;st.i=0;ui();calc();save()});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-i]');if(c){st.i=+c.dataset.i;ui();calc();save();return}
+  const q=e.target.closest('[data-v]');if(q){st.fat=q.dataset.v;$('fat').value=st.fat;calc();save();return}
+  const p=e.target.closest('[data-p]');if(p){st.p=p.dataset.p;quick();ui();calc();save()}
+});
+[['fat','fat'],['kwh','kwh'],['rj','rj']].forEach(([id,k])=>$(id).addEventListener('input',e=>{st[k]=e.target.value;calc();save()}));
+$('f').addEventListener('submit',e=>e.preventDefault());
+['fat','kwh'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}}));
+$('shr').addEventListener('click',async()=>{
+  const u=window.__share||location.origin,t='Olha quanto dá para economizar na conta de luz. Faz a sua simulação aqui:';
+  if(navigator.share){try{await navigator.share({title:'Simulador de economia',text:t,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
+  window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank');
+});
+
+// barra fixa no celular quando o resultado sai da tela
+let resVis=true;
+function sbar(){const on=!resVis&&calc.fat>0;$('sbar').classList.toggle('on',on);$('sbar').setAttribute('aria-hidden',String(!on));$('sGo').tabIndex=$('sWa').tabIndex=on?0:-1}
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{resVis=es[0].isIntersecting;sbar()},{threshold:.3}).observe(document.querySelector('.res'));
+$('sGo').addEventListener('click',()=>document.querySelector('.res').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));
+
+fill();
+// link com valor já preenchido: no celular, rola direto para o resultado
+if(num(Q.get('valor'))&&innerWidth<=880)setTimeout(()=>document.querySelector('.res').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),600);
+})();
+</script>
+</body>
+</html>
