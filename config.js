@@ -20,7 +20,7 @@ window.CONFIG = {
   marca: 'ELLO',
 
   // Endereço do site depois de publicado (usado no botão "Enviar para alguém")
-  site: 'https://sua-calculadora.vercel.app',
+  site: '',   // vazio = usa o próprio endereço onde o site está (Netlify ou Vercel)
 
   // Links da ELLO com o seu código:
   //  linkCliente:   cadastro do cliente direto na área do cliente ELLO
