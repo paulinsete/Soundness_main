@@ -13,7 +13,7 @@ window.CONFIG = {
     titulo: 'Consultor ELLO',             // ex.: "Consultor ELLO e contador"
     whatsapp: '5521971429748',            // DDI + DDD + número, só dígitos
     instagram: '',            // sem @ (deixe '' para esconder)
-    codigoEllo: 'ELLO-000000',            // seu código de consultor (aparece no painel da ELLO)
+    codigoEllo: 'ELLO-001244',            // seu código de consultor (aparece no painel da ELLO)
   },
 
   // Nome da empresa usado nos textos ("Com ELLO", "Usina ELLO 1"...)
@@ -22,11 +22,11 @@ window.CONFIG = {
   // Endereço do site depois de publicado (usado no botão "Enviar para alguém")
   site: 'https://sua-calculadora.vercel.app',
 
-  // Links da ELLO com o seu código (troque ELLO-000000 pelo seu):
+  // Links da ELLO com o seu código:
   //  linkCliente:   cadastro do cliente direto na área do cliente ELLO
   //  linkConsultor: cadastro de novos consultores com você como patrocinador
-  linkCliente: 'https://ellobr.com/cliente/ELLO-000000',
-  linkConsultor: 'https://ellobr.com/auth?mode=signup&ref=ELLO-000000',
+  linkCliente: 'https://ellobr.com/cliente/ELLO-001244',
+  linkConsultor: 'https://ellobr.com/auth?mode=signup&ref=ELLO-001244',
 
   // Tabela abaixo = painel de cobertura da ELLO. Confira no seu painel
   // (menu Cobertura) e atualize sempre que mudar. Se puser false, a página
