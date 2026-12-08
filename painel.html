@@ -168,7 +168,7 @@ dialog h2{margin:0 0 12px}
 <script>
 (function(){
 const C=window.CONFIG||{},K=C.consultor||{},$=id=>document.getElementById(id);
-const CM=Object.assign({porKwh:0.30,tarifaMedia:1.00},C.comissao||{});
+const CM=Object.assign({valorKwh:0.75,percentual:20,percentualMax:40,tarifaMedia:1.20},C.comissao||{});
 const ST=Object.fromEntries(Portal.STATUS.map(s=>[s[0],{nome:s[1],dica:s[2]}]));
 const COR={novo:'#f5c84c',enviado:'#5b8def',analise:'#5b8def',pendencia:'#e07b00',assinatura:'#8a4fd6',aprovado:'#16794c',pago:'#0d3b3a',reprovado:'#b42318',cancelado:'#9aa9a7'};
 const CANAL={site:'Site',gp:'Grupo WhatsApp',wa:'WhatsApp',st:'Status',ig:'Instagram',fb:'Facebook',tk:'TikTok',yt:'YouTube',gg:'Google',qr:'QR Code',cv:'Cartão',ind:'Indicação',rua:'Rua',outro:'Outro'};
@@ -200,7 +200,7 @@ function msgFase(c){const p=String(c.nome||'').split(' ')[0],ass=SITE+'/assinar?
 
 // comissão: valor real digitado, ou estimativa (kWh × R$/kWh)
 const kwhDe=c=>num(c.kwh)||(num(c.valor_conta)?num(c.valor_conta)/CM.tarifaMedia:0);
-const estimativa=c=>Math.round(kwhDe(c)*CM.porKwh*100)/100;
+const estimativa=(c,pct)=>Math.round(kwhDe(c)*CM.valorKwh*(pct||CM.percentual))/100;
 const comissaoDe=c=>c.comissao!=null&&c.comissao!==''?num(c.comissao):estimativa(c);
 const quando=(c,st)=>{const h=(c.historico||[]).filter(x=>x.status===st).pop();return h&&h.em};
 function previsao(c){const em=quando(c,'aprovado');if(!em)return'';const d=new Date(em);const m=new Date(d.getFullYear(),d.getMonth()+1,1);return`entre 25 e 30/${MESES[m.getMonth()]}`}
@@ -255,8 +255,8 @@ function card(c){
   <div class="grid">
     <div>${docsH}${velho}</div>
     <div>
-      <label class="sm">Comissão (valor do painel ELLO)</label>
-      <div class="com"><input data-a="comissao" inputmode="decimal" value="${temCom?esc(String(c.comissao).replace('.',',')):''}" placeholder="${est?esc(brl(est).replace('R$','').trim()):'0,00'}"><span class="muted">${temCom?'':est?'≈ '+brl0(est)+' (estimativa)':'informe o kWh'}</span></div>
+      <label class="sm">Comissão (copie o valor do painel ELLO)</label>
+      <div class="com"><input data-a="comissao" inputmode="decimal" value="${temCom?esc(String(c.comissao).replace('.',',')):''}" placeholder="${est?esc(brl(est).replace('R$','').trim()):'0,00'}"><span class="muted">${temCom?'':est?'≈ '+brl0(est)+' a '+brl0(estimativa(c,CM.percentualMax))+' (depende da usina)':'informe o kWh'}</span></div>
       <textarea data-a="obs" placeholder="Anotações (ex.: falta conta de março)">${esc(c.obs)}</textarea>
     </div>
   </div>

@@ -55,9 +55,11 @@ window.CONFIG = {
   },
 
   // Estimativa de comissão no painel (o valor real aparece no painel da ELLO)
-  //  porKwh: R$ 0,75 por kWh × ~40% × fator 1 da usina ≈ R$ 0,30 por kWh
-  //  tarifaMedia: R$ por kWh, para estimar o consumo quando só há o valor da conta
-  comissao: { porKwh: 0.30, tarifaMedia: 1.00 },
+  // Regra da ELLO: consumo em kWh × R$ 0,75 × percentual da usina (20%, 30% ou 40%).
+  // Ex.: 250 kWh × 0,75 = R$ 187,50 × 20% = R$ 37,50.
+  //  percentual: o painel usa o menor (20%) para não prometer a mais; mostra também o máximo
+  //  tarifaMedia: R$ por kWh, para estimar o consumo quando só há o valor da conta (R$ 300 ≈ 250 kWh)
+  comissao: { valorKwh: 0.75, percentual: 20, percentualMax: 40, tarifaMedia: 1.20 },
 
   // ---------- Fornecedor ----------
   fornecedores: {

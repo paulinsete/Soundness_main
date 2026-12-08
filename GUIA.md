@@ -24,20 +24,22 @@
 
 | Item | Regra oficial |
 |---|---|
-| Base de cálculo | **R$ 0,75 por kWh validado × fator da usina** (cláusula 13.13) |
-| Seu percentual | **Não está fixado no contrato** (cl. 65.8): sai na "condição comercial" de cada usina, no painel Cobertura. No simulador interno da plataforma, o padrão é **40% da base** |
+| Base de cálculo | **R$ 0,75 por kWh de consumo** (não é sobre o valor da conta: impostos e taxas ficam fora) |
+| Seu percentual | **20%, 30% ou 40%, conforme a usina** em que o cliente for conectado (confirmado pelo suporte da ELLO em dez/2026). O mínimo é 20% |
 | Quando cai | Venda lançada e auditada no mês **M** → comissão na carteira **entre os dias 25 e 30 do mês M+1** (cl. 13.16) |
 | Campanhas | Podem pagar em 2 parcelas: a **1ª no ciclo seguinte ao lançamento** e a **2ª só depois que o cliente paga a 1ª fatura** |
 | Recorrência | **0,5% ao mês, por 12 meses**, por conta ativa. Começa depois de **120 dias de carência** e só enquanto o cliente continuar ativo e pagando |
 
-**Exemplos** (fator da usina 1 e 40%; confirme os números reais no painel):
+**Exemplos** (o percentual depende da usina; confirme no painel da ELLO):
 
-| Cliente | Consumo | Base (kWh × 0,75) | Comissão estimada |
-|---|---|---|---|
-| Casa pequena | 200 kWh | R$ 150 | **≈ R$ 60** |
-| Casa média | 300 kWh | R$ 225 | **≈ R$ 90** |
-| Casa grande / comércio | 800 kWh | R$ 600 | **≈ R$ 240** |
-| Empresa | 2.000 kWh | R$ 1.500 | **≈ R$ 600** |
+| Cliente | Consumo | Base (kWh × 0,75) | Usina 20% | Usina 40% |
+|---|---|---|---|---|
+| Conta de ~R$ 300 | 250 kWh | R$ 187,50 | **R$ 37,50** | R$ 75 |
+| Casa média | 300 kWh | R$ 225 | **R$ 45** | R$ 90 |
+| Casa grande / comércio | 800 kWh | R$ 600 | **R$ 120** | R$ 240 |
+| Empresa | 2.000 kWh | R$ 1.500 | **R$ 300** | R$ 600 |
+
+**Campanha de dezembro/2026 (informada pelo suporte da ELLO):** quem conectar **10 contas** em dezembro recebe um complemento para chegar a **R$ 1.000** no total, mesmo que as comissões somem menos (ex.: 10 × R$ 37,50 = R$ 375 → a ELLO completa até R$ 1.000). O pagamento sai na janela de **25 a 30 de janeiro**. Peça a regra por escrito: o que conta como "conectada" e até que dia vale.
 
 A recorrência é pequena: algo como R$ 1 a R$ 2 por mês por cliente residencial. **O dinheiro está na comissão da venda**, não na recorrência.
 
@@ -81,13 +83,13 @@ Comissão sobre MWh/mês × duração do contrato (60 a 96 meses), paga no mês 
 
 | Empresa | Entrada / mensalidade | Comissão | Atende a Light (Rio capital)? |
 |---|---|---|---|
-| **ELLO** | R$ 99,90 + R$ 34,90/mês | ≈40% de (kWh × R$ 0,75 × fator) uma vez, + 0,5%/mês por 12 meses; restituição 10% | **Não** ("em breve"). Atende Enel (12%) e Energisa Rio (20%) |
+| **ELLO** | R$ 99,90 + R$ 34,90/mês | 20% a 40% (conforme a usina) de kWh × R$ 0,75, uma vez, + 0,5%/mês por 12 meses; restituição 10% | **Não** ("em breve"). Atende Enel (12%) e Energisa Rio (20%) |
 | **Desperta Energia** | Grátis | **Até 3,5% de tudo que o cliente paga, todo mês**, enquanto ele ficar | **Sim** |
 | **Órigo Energia** | Grátis | Por contrato ativo (valor não divulgado; informado no cadastro) | **Sim** |
 | **Lex / Alexandria** | R$ 99,90/ano | 40% + 0,5% de recorrência + 2% a 5% da rede (anúncio da empresa) | Não verificado |
 
 Conta rápida para um cliente com conta de R$ 300 e 300 kWh:
-- **ELLO:** ≈ R$ 90 de uma vez, mais uns R$ 18 ao longo de um ano.
+- **ELLO:** R$ 45 a R$ 90 de uma vez (conforme a usina), mais uns R$ 18 ao longo de um ano.
 - **Desperta:** até ≈ R$ 10 por mês, sem prazo para acabar (≈ R$ 120 por ano, se ele ficar).
 
 **Recomendação:** você pode ser consultor de **mais de uma empresa**, porque o contrato da ELLO não proíbe outras empresas, só desviar clientes dela.
@@ -130,11 +132,12 @@ Conta rápida para um cliente com conta de R$ 300 e 300 kWh:
 
 | Ritmo | Comissão GD estimada/mês* | Menos a mensalidade |
 |---|---|---|
-| 5 clientes residenciais | ≈ R$ 450 | ≈ R$ 415 |
-| 10 clientes residenciais | ≈ R$ 900 | ≈ R$ 865 |
-| 10 residenciais + 2 comércios (800 kWh) | ≈ R$ 1.380 | ≈ R$ 1.345 |
+| 5 clientes residenciais | R$ 225 a R$ 450 | R$ 190 a R$ 415 |
+| 10 clientes residenciais | R$ 450 a R$ 900 | R$ 415 a R$ 865 |
+| 10 clientes em dez/2026 (campanha) | **mínimo R$ 1.000** | ≈ R$ 965 |
+| 10 residenciais + 2 comércios (800 kWh) | R$ 690 a R$ 1.380 | R$ 655 a R$ 1.345 |
 
-\*Com 300 kWh por cliente, fator 1 e 40%. Antes de impostos e sem contar recorrência, restituição ou rede.
+\*Com 300 kWh por cliente; o menor valor é usina de 20% e o maior, de 40%. Antes de impostos e sem contar recorrência, restituição ou rede.
 
 ## 7. Riscos que você precisa saber
 
