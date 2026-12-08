@@ -17,6 +17,7 @@
     ['enviado', 'Enviado à ELLO', 'Aguardando triagem da ELLO'],
     ['analise', 'Em análise', 'ELLO e usina analisando'],
     ['pendencia', 'Pendência', 'Falta documento ou correção'],
+    ['assinatura', 'Assinatura pendente', 'O link foi para o cliente: cobre a assinatura'],
     ['aprovado', 'Aprovado', 'Comissão reconhecida'],
     ['pago', 'Comissão paga', ''],
     ['reprovado', 'Reprovado', ''],

@@ -9,7 +9,8 @@ São arquivos estáticos (HTML + JS), sem custo de hospedagem. O portal de docum
 | `config.js` | **O único arquivo que você edita**: seus dados, fornecedores, links de indicação e tabela de descontos |
 | `index.html` | O simulador |
 | `cadastro.html` | Cadastro do desconto + análise de valores a receber (abre em `/cadastro` e `/valores`); envia tudo para o seu WhatsApp |
-| `enviar.html` | **Portal do cliente** (`/enviar`): o cliente anexa a conta de luz e o documento com foto, sem lotar o seu WhatsApp |
+| `enviar.html` | **Portal do cliente** (`/enviar`): o cliente tira 2 fotos (conta de luz e documento) ou envia o PDF. As fotos viram PDF sozinhas |
+| `assinar.html` | **Passo a passo da assinatura Gov.br** (`/assinar`), para mandar ao cliente quando o link da ELLO chegar para ele |
 | `painel.html` | **Seu painel** (`/painel`): clientes, status na ELLO, comissão a receber e recebida, planilha |
 | `portal.js` | Guarda clientes e arquivos (modo teste ou Supabase); não precisa editar |
 | `supabase.sql` | Cria o banco de dados e a pasta privada de documentos no Supabase |
@@ -57,10 +58,14 @@ O botão "Enviar para alguém" gera um link `.../ind` (indicação) com a simula
 
 **Como funciona**
 1. O cliente simula e clica em "Quero aderir". Isso abre `/enviar` com os dados da simulação já preenchidos.
-2. Ele anexa de 1 a 3 contas de luz e o documento com foto (e o CNPJ, se for empresa) e confirma a autorização de uso dos dados (LGPD).
+2. Ele toca em **Tirar foto** (ou **Já tenho PDF**) para a conta de luz e para o documento. Se for empresa, também envia os documentos do CNPJ. As fotos viram um PDF no próprio celular, antes do envio. Depois ele preenche nome, WhatsApp e e-mail e confirma a autorização de uso dos dados (LGPD).
 3. O cliente aparece no seu `/painel` como **Documentos recebidos**.
-4. Você cadastra o cliente no painel da ELLO: o botão **Copiar dados** e os links dos arquivos ajudam. Depois muda o status para **Enviado à ELLO**, **Em análise** e **Aprovado**.
-5. Depois de cadastrar na ELLO, clique em **Apagar documentos**. Os dados do cliente continuam no painel.
+4. Você cadastra o cliente no painel da ELLO: o botão **Copiar dados** e os links dos arquivos ajudam. Depois muda o status para **Enviado à ELLO** e **Em análise**.
+5. Quando o painel da ELLO mostrar **Assinatura do contrato pendente**, o link de assinatura já foi direto para o cliente. Mude o status aqui para **Assinatura pendente** e toque em **Cobrar assinatura**. Abre o WhatsApp do cliente com a mensagem pronta e o link do passo a passo `/assinar`.
+6. Quando a ELLO aprovar, mude o status para **Aprovado** e toque em **Avisar aprovação**. A comissão está reconhecida e é paga entre os dias 25 e 30 do mês seguinte.
+7. Depois de cadastrar na ELLO, clique em **Apagar documentos**. Os dados do cliente continuam no painel.
+
+O status no painel é atualizado à mão. A ELLO não tem API para consultores, e o contrato (cláusula 8.3, V) proíbe a extração automatizada de dados do painel dela.
 
 Cliente que mandou tudo pelo WhatsApp: no painel, clique em **+ Cliente do WhatsApp** e anexe os arquivos.
 

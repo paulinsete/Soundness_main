@@ -25,11 +25,15 @@ create table if not exists public.clientes (
   docs             jsonb not null default '[]'::jsonb check (jsonb_typeof(docs) = 'array' and jsonb_array_length(docs) <= 20),
   docs_apagados_em timestamptz,
   status           text not null default 'novo'
-                   check (status in ('novo','enviado','analise','pendencia','aprovado','pago','reprovado','cancelado')),
+                   check (status in ('novo','enviado','analise','pendencia','assinatura','aprovado','pago','reprovado','cancelado')),
   historico        jsonb not null default '[]'::jsonb,
   comissao         numeric,
   obs              text
 );
+-- (se você já tinha rodado uma versão antiga deste script, isto atualiza a lista de status)
+alter table public.clientes drop constraint if exists clientes_status_check;
+alter table public.clientes add constraint clientes_status_check
+  check (status in ('novo','enviado','analise','pendencia','assinatura','aprovado','pago','reprovado','cancelado'));
 create index if not exists clientes_criado_em on public.clientes (criado_em desc);
 
 -- 2) Quem é consultor (só esses e-mails veem os clientes)

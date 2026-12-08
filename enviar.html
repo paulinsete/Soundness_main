@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Envie seus documentos · Conta de luz com desconto</title>
+<title>Envie sua conta de luz · Desconto na conta de luz</title>
 <meta name="theme-color" content="#0d3b3a">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3b3a'/%3E%3Cpath d='M36 8 16 36h14l-4 20 22-30H34z' fill='%23f5c84c'/%3E%3C/svg%3E">
@@ -11,143 +11,141 @@
 :root{--ink:#10201f;--muted:#55706d;--line:#dfe8e6;--bg:#f4f8f7;--brand:#0d3b3a;--brand2:#13615d;--accent:#f5c84c;--ok:#16794c;--bad:#b42318;--grad:linear-gradient(140deg,#0d3b3a 0%,#13615d 60%,#1a7a63 100%)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 button,input,select{font:inherit;color:inherit}
-.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
 .test{background:#fff4d6;color:#6b4e00;font-size:14px;text-align:center;padding:8px 16px;font-weight:600}
-header{background:var(--grad);color:#fff;padding:32px 0 70px}
+header{background:var(--grad);color:#fff;padding:26px 0 64px}
 header a{color:#fff;opacity:.85;font-size:14px}
-h1{font-size:clamp(26px,4.5vw,38px);line-height:1.1;letter-spacing:-.02em;margin:12px 0 8px}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.1;letter-spacing:-.02em;margin:12px 0 8px}
 h1 em{font-style:normal;color:var(--accent)}
 header p{opacity:.92;margin:0}
-.card{background:#fff;border-radius:18px;box-shadow:0 18px 40px -24px rgba(13,59,58,.45);padding:24px;margin-top:-44px}
-.sum{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:6px}
-.sum:empty{display:none}
-h2{font-size:18px;margin:24px 0 4px}
-h2:first-of-type{margin-top:6px}
-.sub{color:var(--muted);font-size:14px;margin:0 0 12px}
-.f{margin-bottom:14px}
-.f label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
-.f input,.f select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.card{background:#fff;border-radius:20px;box-shadow:0 18px 40px -24px rgba(13,59,58,.45);padding:20px;margin-top:-44px}
+.step{border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;transition:border-color .2s}
+.step.done{border-color:#9fd3bb;background:#f6fbf8}
+.step.err{border-color:var(--bad);background:#fff6f5}
+.sh{display:flex;gap:12px;align-items:center}
+.n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
+.step.done .n{background:var(--ok)}
+.step.done .n::after{content:"✓"}.step.done .n span{display:none}
+.sh h2{margin:0;font-size:19px;line-height:1.2}
+.sh small{display:block;color:var(--muted);font-size:14px;font-weight:400;margin-top:2px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.big{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:92px;padding:12px;border-radius:14px;background:var(--brand);color:#fff;font-weight:800;font-size:16px;text-align:center;cursor:pointer;line-height:1.2}
+.big i{font-style:normal;font-size:28px;line-height:1}
+.big.alt{background:#e7f3f1;color:var(--brand)}
+.big input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.big:focus-within{outline:3px solid rgba(245,200,76,.8)}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.th{position:relative;width:86px;height:110px;border-radius:10px;overflow:hidden;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;font-size:12px;color:var(--muted);text-align:center;padding:4px}
+.th img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.th b{display:block;font-size:22px;color:var(--bad)}
+.th button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(16,32,31,.75);color:#fff;font-weight:800;cursor:pointer;z-index:1;line-height:1}
+.tip{font-size:14px;color:var(--muted);margin:10px 0 0}
+.tip b{color:var(--ink)}
+.f{margin-top:12px}
+.f label{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+.f input,.f select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:17px}
 .f input:focus,.f select:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 3px rgba(19,97,93,.15)}
 .f.err input,.f.err select{border-color:var(--bad)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-@media(max-width:560px){.row{grid-template-columns:1fr}}
-.seg{display:flex;gap:8px}
-.seg button{flex:1;padding:11px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700;cursor:pointer}
-.seg button[aria-pressed=true]{border-color:var(--brand2);background:#e7f3f1;color:var(--brand)}
-.up{border:1.5px dashed #b9cfcb;border-radius:14px;padding:14px;margin-bottom:12px;background:#fbfdfc}
-.up.err{border-color:var(--bad);background:#fff6f5}
-.up .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.up b{font-size:15px}
-.up .req{font-size:12px;color:var(--muted);white-space:nowrap}
-.up p{margin:2px 0 10px;font-size:14px;color:var(--muted)}
-.pick{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
-.pick input{position:absolute;width:1px;height:1px;opacity:0}
-.pick:focus-within{outline:3px solid rgba(19,97,93,.35)}
-.files{list-style:none;margin:10px 0 0;padding:0}
-.files li{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:6px;font-size:14px}
-.files li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.files li small{color:var(--muted)}
-.files li button{border:0;background:none;color:var(--bad);font-weight:700;cursor:pointer;padding:2px 6px}
-.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:18px 0 16px}
-.ck input{margin-top:3px;width:18px;height:18px;flex:none}
-.btn{display:block;width:100%;text-align:center;padding:15px;border:0;border-radius:14px;background:var(--accent);color:var(--brand);font-weight:800;font-size:17px;cursor:pointer;text-decoration:none;margin-top:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.warnbox{background:#fff8e6;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+.link{background:none;border:0;color:var(--brand2);text-decoration:underline;cursor:pointer;padding:0;font-size:15px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:16px 2px}
+.ck input{margin-top:3px;width:22px;height:22px;flex:none}
+.btn{display:block;width:100%;text-align:center;padding:17px;border:0;border-radius:16px;background:var(--accent);color:var(--brand);font-weight:800;font-size:19px;cursor:pointer;text-decoration:none;margin-top:10px}
 .btn.go{background:#25d366;color:#fff}
-.btn.gh{background:none;border:1.5px solid var(--line);color:var(--ink);font-size:15px}
+.btn.gh{background:none;border:1.5px solid var(--line);color:var(--ink);font-size:16px}
 .btn[disabled]{opacity:.6;cursor:wait}
-.miss{color:var(--bad);font-size:14px;margin-top:10px;min-height:1px}
-.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px;display:none}
+.miss{color:var(--bad);font-size:15px;margin-top:10px}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px}
 .prog i{display:block;height:100%;width:0;background:var(--brand2);transition:width .3s}
-#done{display:none}
-#done ol{padding-left:20px}
-#done li{margin-bottom:8px}
-.okic{width:56px;height:56px;border-radius:50%;background:#e3f4ec;color:var(--ok);display:grid;place-items:center;font-size:30px;font-weight:800}
-.info{font-size:13px;color:var(--muted);margin:22px 0 40px}
-.info b{color:var(--ink)}
-.lock{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:4px}
+.okic{width:64px;height:64px;border-radius:50%;background:#e3f4ec;color:var(--ok);display:grid;place-items:center;font-size:34px;font-weight:800}
+#done ol{padding-left:22px}#done li{margin-bottom:10px}
+.lock{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+.foot{font-size:14px;color:var(--muted);text-align:center;margin:20px 0 40px}
 </style>
 </head>
 <body>
 <div class="test" id="test" hidden>Modo de teste: os arquivos ficam salvos só neste aparelho. Configure o portal (config.js) antes de divulgar.</div>
 <header>
   <div class="wrap">
-    <a href="/">← Voltar ao simulador</a>
-    <h1>Envie seus <em>documentos</em></h1>
-    <p id="hsub">Anexe aqui a conta de luz e o documento com foto. Eu faço o cadastro do seu desconto na ELLO.</p>
+    <a href="/">← Simulador</a>
+    <h1>Só <em>2 fotos</em> e pronto</h1>
+    <p id="hsub">Sua conta de luz e seu documento. Leva 2 minutos.</p>
   </div>
 </header>
 
 <main class="wrap">
   <div class="card">
     <form id="form" novalidate>
-      <div class="sum" id="sum"></div>
+      <!-- 1. conta de luz -->
+      <section class="step" data-cat="fatura" id="sFatura">
+        <div class="sh"><div class="n"><span>1</span></div><h2>Conta de luz<small>Pode ser a última conta que chegou</small></h2></div>
+        <div class="btns">
+          <label class="big"><i>📷</i>Tirar foto<input type="file" accept="image/*" capture="environment" data-k="cam"></label>
+          <label class="big alt"><i>📄</i>Já tenho PDF<br>ou foto salva<input type="file" accept="application/pdf,image/*" multiple data-k="arq"></label>
+        </div>
+        <div class="thumbs"></div>
+        <p class="tip">Dica: a conta <b>inteira</b> na foto, com boa luz e sem reflexo. A foto vira PDF sozinha.</p>
+      </section>
 
-      <h2>Seus dados</h2>
-      <p class="sub">Use os dados do titular da conta de luz.</p>
-      <div class="f"><label>A conta é de</label>
-        <div class="seg" id="tipo"><button type="button" data-v="casa" aria-pressed="true">Casa</button><button type="button" data-v="empresa" aria-pressed="false">Empresa</button></div>
-      </div>
-      <div class="f" id="fNome"><label for="nome" id="lNome">Nome completo do titular</label><input id="nome" autocomplete="name" maxlength="150"></div>
-      <div class="row">
+      <!-- 2. documento -->
+      <section class="step" data-cat="documento" id="sDoc">
+        <div class="sh"><div class="n"><span>2</span></div><h2 id="tDoc">Documento com foto<small id="sbDoc">CNH, ou RG frente e verso</small></h2></div>
+        <div class="btns">
+          <label class="big"><i>📷</i>Tirar foto<input type="file" accept="image/*" capture="environment" data-k="cam"></label>
+          <label class="big alt"><i>📄</i>Já tenho PDF<br>ou foto salva<input type="file" accept="application/pdf,image/*" multiple data-k="arq"></label>
+        </div>
+        <div class="thumbs"></div>
+        <p class="tip" id="tipDoc">RG: tire uma foto da <b>frente</b> e outra do <b>verso</b>. CNH digital: use o PDF do app Carteira Digital de Trânsito.</p>
+      </section>
+
+      <!-- empresa -->
+      <section class="step" data-cat="empresa" id="sEmp" hidden>
+        <div class="sh"><div class="n"><span>3</span></div><h2>Documentos da empresa<small>Cartão CNPJ e contrato social (ou certificado MEI)</small></h2></div>
+        <div class="btns">
+          <label class="big"><i>📷</i>Tirar foto<input type="file" accept="image/*" capture="environment" data-k="cam"></label>
+          <label class="big alt"><i>📄</i>Já tenho PDF<br>ou foto salva<input type="file" accept="application/pdf,image/*" multiple data-k="arq"></label>
+        </div>
+        <div class="thumbs"></div>
+      </section>
+
+      <!-- dados -->
+      <section class="step" id="sDados">
+        <div class="sh"><div class="n"><span id="nDados">3</span></div><h2>Seus dados<small>Para eu te avisar e você receber o contrato</small></h2></div>
+        <div class="f" id="fNome"><label for="nome" id="lNome">Nome de quem está na conta de luz</label><input id="nome" autocomplete="name" maxlength="150"></div>
         <div class="f" id="fCel"><label for="cel">WhatsApp</label><input id="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999" maxlength="20"></div>
-        <div class="f" id="fEmail"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="o contrato chega por aqui" maxlength="150"></div>
-      </div>
-      <div class="row">
-        <div class="f" id="fUf"><label for="uf">Estado</label><select id="uf"></select></div>
-        <div class="f" id="fDist"><label for="dist">Distribuidora</label><select id="dist"></select></div>
-      </div>
-      <div class="f"><label for="valor">Valor médio da conta (R$)</label><input id="valor" inputmode="decimal" placeholder="ex.: 350"></div>
+        <div class="f" id="fEmail"><label for="email">E-mail</label><input id="email" type="email" inputmode="email" autocomplete="email" maxlength="150"></div>
+        <div class="row" id="distBox">
+          <div class="f"><label for="uf">Estado</label><select id="uf"></select></div>
+          <div class="f"><label for="dist">Distribuidora</label><select id="dist"></select></div>
+        </div>
+        <div class="warnbox">⚠️ O documento tem que ser <b>da mesma pessoa que está no nome da conta de luz</b>.</div>
+        <p style="margin:12px 0 0"><button type="button" class="link" id="bEmp">A conta é de empresa (CNPJ)? Toque aqui</button></p>
+      </section>
 
-      <h2>Documentos</h2>
-      <p class="sub">PDF ou foto nítida, até 10 MB cada. Pelo celular você pode tirar a foto na hora.</p>
-      <div class="up" data-cat="fatura" data-min="1" data-max="3">
-        <div class="h"><b>Conta de luz</b><span class="req">obrigatório · até 3</span></div>
-        <p>De 1 a 3 faturas recentes (no máximo 3 meses). Em PDF fica melhor.</p>
-        <label class="pick"><input type="file" accept="application/pdf,image/*" multiple>+ Adicionar conta</label>
-        <ul class="files"></ul>
-      </div>
-      <div class="up" data-cat="documento" data-min="1" data-max="4">
-        <div class="h"><b id="lDoc">Documento com foto do titular</b><span class="req">obrigatório</span></div>
-        <p id="pDoc">CNH, RG ou CIN (frente e verso). Se o CPF não aparecer no documento, mande também o CPF.</p>
-        <label class="pick"><input type="file" accept="application/pdf,image/*" multiple>+ Adicionar documento</label>
-        <ul class="files"></ul>
-      </div>
-      <div class="up" data-cat="empresa" data-min="1" data-max="4" hidden>
-        <div class="h"><b>Documentos da empresa</b><span class="req">obrigatório</span></div>
-        <p>Cartão CNPJ e contrato social (ou requerimento de empresário / certificado MEI).</p>
-        <label class="pick"><input type="file" accept="application/pdf,image/*" multiple>+ Adicionar documento</label>
-        <ul class="files"></ul>
-      </div>
-      <div class="up" data-cat="outros" data-min="0" data-max="4">
-        <div class="h"><b>Outros</b><span class="req">opcional</span></div>
-        <p>Qualquer outro documento que eu tenha pedido.</p>
-        <label class="pick"><input type="file" accept="application/pdf,image/*" multiple>+ Adicionar</label>
-        <ul class="files"></ul>
-      </div>
-
-      <label class="ck"><input type="checkbox" id="lgpd"> <span id="lgpdTxt">Autorizo o uso destes dados e documentos somente para o cadastro do meu desconto na ELLO.</span></label>
-      <button class="btn" id="send" type="submit">Enviar documentos</button>
-      <div class="prog" id="prog"><i></i></div>
+      <label class="ck"><input type="checkbox" id="lgpd"> <span id="lgpdTxt">Autorizo o uso destes dados e documentos somente para o cadastro do meu desconto.</span></label>
+      <button class="btn" id="send" type="submit">Enviar</button>
+      <div class="prog" id="prog" hidden><i></i></div>
       <div class="miss" id="miss" role="status"></div>
-      <div class="lock">🔒 <span>Os arquivos vão para uma área privada: só o seu consultor tem acesso. Depois do cadastro na ELLO, eles são apagados daqui.</span></div>
+      <p class="lock">🔒 Só o seu consultor vê seus documentos. Depois do cadastro, eles são apagados daqui.</p>
     </form>
 
-    <div id="done">
+    <div id="done" hidden>
       <div class="okic">✓</div>
-      <h2 style="margin-top:12px">Recebi seus documentos!</h2>
-      <p>Obrigado, <b id="dNome"></b>. Agora é comigo:</p>
+      <h2 style="margin:12px 0 6px">Recebi, <span id="dNome"></span>!</h2>
+      <p style="margin-top:0">Agora é comigo. O que acontece:</p>
       <ol>
-        <li><b>Eu cadastro</b> sua conta na ELLO com os documentos que você enviou.</li>
-        <li><b>A ELLO e a usina analisam.</b> Se faltar algo, eu te chamo no WhatsApp.</li>
-        <li><b>Aprovado,</b> você recebe o contrato por e-mail e assina pelo <b>Gov.br</b>.</li>
-        <li>O desconto começa a aparecer nas próximas faturas.</li>
+        <li>Eu cadastro sua conta para o desconto.</li>
+        <li>Em alguns dias chega um <b>link para assinar o contrato</b> (no e-mail, SMS ou WhatsApp). É só abrir e assinar com a sua conta <b>Gov.br</b>.</li>
+        <li>Pronto: o desconto começa a vir nas próximas contas.</li>
       </ol>
+      <a class="btn gh" href="/assinar" id="dAss">Ver como assinar (passo a passo)</a>
       <a class="btn go" id="wa" target="_blank" rel="noopener">Avisar no WhatsApp que enviei</a>
-      <button class="btn gh" type="button" id="outro">Enviar documentos de outra conta</button>
     </div>
   </div>
-  <p class="info" id="info"></p>
+  <p class="foot" id="foot"></p>
 </main>
 
 <script src="/config.js"></script>
@@ -155,100 +153,120 @@ h2:first-of-type{margin-top:6px}
 <script>
 (function(){
 const C=window.CONFIG||{},K=C.consultor||{},$=id=>document.getElementById(id),q=new URLSearchParams(location.search);
-const MAX=10*1024*1024;
-const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const MAXPDF=10*1024*1024,MAXITENS=6;
 const num=s=>{s=String(s||'').replace(/[^\d,.]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)||0};
-const tam=b=>b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1).replace('.',',')+' MB';
-const ORIG={gp:'grupo do WhatsApp',wa:'WhatsApp',st:'status do WhatsApp',ig:'Instagram',fb:'Facebook',tk:'TikTok',yt:'YouTube',gg:'Google',qr:'QR Code',cv:'cartão de visita',ind:'indicação'};
-const origem=(q.get('o')||sessionStorage.getItem('calc-origem')||'').slice(0,20);
+const ORIG=['gp','grupo','wa','st','ig','fb','tk','yt','gg','qr','cv','ind'];
+const origem=(q.get('o')||sessionStorage.getItem('calc-origem')||'').toLowerCase().slice(0,20);
+const nomeC=K.nome&&K.nome!=='Seu Nome'?K.nome:'';
+const zap=t=>`https://wa.me/${String(K.whatsapp||'').replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
 
 if(Portal.modo==='teste')$('test').hidden=false;
-const nomeC=K.nome&&K.nome!=='Seu Nome'?K.nome:'';
-if(nomeC){$('hsub').textContent=`Anexe aqui a conta de luz e o documento com foto. ${nomeC} faz o cadastro do seu desconto na ${C.marca||'ELLO'}.`;$('lgpdTxt').textContent=`Autorizo ${nomeC} a usar estes dados e documentos somente para o cadastro do meu desconto na ${C.marca||'ELLO'}.`}
-$('info').innerHTML='Dúvidas? Fale no <a href="#" id="infoWa">WhatsApp</a>. A aprovação depende da análise da ELLO e da usina parceira.';
+if(nomeC)$('lgpdTxt').textContent=`Autorizo ${nomeC} a usar estes dados e documentos somente para o cadastro do meu desconto.`;
+$('foot').innerHTML='Ficou com dúvida? <a target="_blank" rel="noopener" id="fWa">Me chame no WhatsApp</a>.';
+$('fWa').href=zap('Oi! Estou tentando enviar minha conta de luz pelo site e fiquei com uma dúvida.');
 
-// ---- tipo casa/empresa
+// ---------- empresa ----------
 let tipo=q.get('perfil')==='empresa'?'empresa':'casa';
-function setTipo(v){tipo=v;document.querySelectorAll('#tipo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-  const emp=v==='empresa';document.querySelector('.up[data-cat=empresa]').hidden=!emp;
-  $('lNome').textContent=emp?'Razão social da empresa':'Nome completo do titular';
-  $('lDoc').textContent=emp?'Documento com foto do representante legal':'Documento com foto do titular';}
-document.querySelectorAll('#tipo button').forEach(b=>b.onclick=()=>setTipo(b.dataset.v));
-setTipo(tipo);
+function setTipo(v){tipo=v;const e=v==='empresa';$('sEmp').hidden=!e;$('nDados').textContent=e?'4':'3';
+  $('lNome').textContent=e?'Nome da empresa (razão social)':'Nome de quem está na conta de luz';
+  $('tDoc').firstChild.nodeValue=e?'Documento do sócio responsável':'Documento com foto';
+  $('bEmp').textContent=e?'Não é empresa? Toque aqui':'A conta é de empresa (CNPJ)? Toque aqui'}
+$('bEmp').onclick=()=>setTipo(tipo==='empresa'?'casa':'empresa');setTipo(tipo);
 
-// ---- estado e distribuidora (da tabela do config.js)
-const E=C.estados||{};
-const ufs=Object.keys(E).sort((a,b)=>E[a].nome.localeCompare(E[b].nome));
-$('uf').innerHTML='<option value="">Escolha</option>'+ufs.map(u=>`<option value="${u}">${E[u].nome}</option>`).join('');
-function dists(){const u=$('uf').value,l=u?[...new Set(E[u].opcoes.map(o=>o.dist))]:[];
-  $('dist').innerHTML='<option value="">'+(u?'Escolha':'Escolha o estado')+'</option>'+l.map(d=>`<option>${d.replace(/</g,'')}</option>`).join('')+(u?'<option>Outra</option>':'');}
+// ---------- distribuidora (já vem do simulador; se não vier, a pessoa escolhe) ----------
+const E=C.estados||{},ufs=Object.keys(E).sort((a,b)=>E[a].nome.localeCompare(E[b].nome));
+$('uf').innerHTML=ufs.map(u=>`<option value="${u}">${E[u].nome}</option>`).join('');
+const dists=()=>{const u=$('uf').value;$('dist').innerHTML='<option value="">Não sei</option>'+(u&&E[u]?[...new Set(E[u].opcoes.map(o=>o.dist))]:[]).map(d=>`<option>${d.replace(/</g,'')}</option>`).join('')+'<option>Outra</option>'};
 $('uf').onchange=dists;
-const qUf=(q.get('uf')||'').toUpperCase();
-if(E[qUf]){$('uf').value=qUf}else if(E.RJ){$('uf').value='RJ'}
-dists();
+const qUf=(q.get('uf')||'').toUpperCase();$('uf').value=E[qUf]?qUf:(E.RJ?'RJ':ufs[0]);dists();
 const qD=q.get('dist');if(qD)[...$('dist').options].forEach(o=>{if(o.value.toLowerCase()===qD.toLowerCase())$('dist').value=o.value});
+if(qD&&$('dist').value)$('distBox').hidden=true;      // já sabemos: não pergunta de novo
 
-// ---- pré-preenchimento (vindo do simulador ou do cadastro)
 if(q.get('nome'))$('nome').value=q.get('nome').slice(0,150);
 if(q.get('cel'))$('cel').value=q.get('cel').slice(0,20);
 if(q.get('email'))$('email').value=q.get('email').slice(0,150);
-const qV=num(q.get('valor'));if(qV)$('valor').value=String(Math.round(qV));
-if(qV&&qD)$('sum').textContent=`Sua simulação: ${qD}, conta de ${brl(qV)} por mês.`;
-
-// ---- máscara do WhatsApp
 $('cel').oninput=e=>{let d=e.target.value.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').slice(0,11);
   e.target.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d};
 
-// ---- arquivos
-const arqs={};
-document.querySelectorAll('.up').forEach(z=>{
-  const cat=z.dataset.cat,max=+z.dataset.max,inp=z.querySelector('input'),ul=z.querySelector('.files');arqs[cat]=[];
-  const draw=()=>{ul.innerHTML='';arqs[cat].forEach((f,i)=>{const li=document.createElement('li');
-    const s=document.createElement('span');s.textContent=f.name;const sm=document.createElement('small');sm.textContent=tam(f.size);
-    const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Remover '+f.name);
-    x.onclick=()=>{arqs[cat].splice(i,1);draw()};li.append(s,sm,x);ul.append(li)});
-    if(arqs[cat].length)z.classList.remove('err')};
-  inp.onchange=()=>{const msg=[];for(const f of inp.files){
-      if(f.size>MAX){msg.push(`"${f.name}" passa de 10 MB.`);continue}
-      if(!/^(application\/pdf|image\/)/.test(Portal.tipoDe(f))){msg.push(`"${f.name}" não é PDF nem imagem.`);continue}
-      if(arqs[cat].length>=max){msg.push(`Máximo de ${max} arquivos nesta parte.`);break}
-      arqs[cat].push(f)}
-    inp.value='';draw();$('miss').textContent=msg.join(' ')};
-});
+// ---------- fotos e PDFs ----------
+const itens={fatura:[],documento:[],empresa:[]};
+const ehImg=f=>/^image\//.test(Portal.tipoDe(f)),ehPdf=f=>Portal.tipoDe(f)==='application/pdf';
+function desenha(sec){const cat=sec.dataset.cat,box=sec.querySelector('.thumbs');box.innerHTML='';
+  itens[cat].forEach((it,i)=>{const d=document.createElement('div');d.className='th';
+    if(it.url){const im=new Image();im.src=it.url;im.alt='foto '+(i+1);d.append(im)}else{d.innerHTML='<div><b>PDF</b></div>';const s=document.createElement('div');s.textContent=it.file.name;s.style.cssText='overflow:hidden;max-height:3em;word-break:break-all';d.firstChild.append(s)}
+    const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Remover');
+    x.onclick=()=>{if(it.url)URL.revokeObjectURL(it.url);itens[cat].splice(i,1);desenha(sec)};d.append(x);box.append(d)});
+  sec.classList.toggle('done',itens[cat].length>0);if(itens[cat].length)sec.classList.remove('err')}
+document.querySelectorAll('section[data-cat]').forEach(sec=>{
+  sec.querySelectorAll('input[type=file]').forEach(inp=>inp.onchange=()=>{const cat=sec.dataset.cat,msg=[];
+    for(const f of inp.files){
+      if(itens[cat].length>=MAXITENS){msg.push('Máximo de '+MAXITENS+' arquivos aqui.');break}
+      if(ehPdf(f)){if(f.size>MAXPDF){msg.push(`O PDF "${f.name}" é maior que 10 MB.`);continue}itens[cat].push({file:f})}
+      else if(ehImg(f))itens[cat].push({file:f,url:URL.createObjectURL(f)});
+      else msg.push(`"${f.name}" não é foto nem PDF.`)}
+    inp.value='';desenha(sec);$('miss').textContent=msg.join(' ')})});
 
-// ---- envio
-const zap=t=>`https://wa.me/${(K.whatsapp||'').replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
-$('infoWa').href=zap('Oi! Tenho uma dúvida sobre o envio dos documentos para o desconto na conta de luz.');$('infoWa').target='_blank';
+// foto → JPEG reduzido (até 2000 px, mantém legível) → PDF de uma ou mais páginas
+function carregaImg(file){return new Promise((ok,err)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{ok(im);setTimeout(()=>URL.revokeObjectURL(u),0)};im.onerror=()=>{URL.revokeObjectURL(u);err(new Error('foto ilegível'))};im.src=u})}
+async function paraJpeg(file){const im=await carregaImg(file),L=2000,s=Math.min(1,L/Math.max(im.naturalWidth,im.naturalHeight));
+  const w=Math.round(im.naturalWidth*s),h=Math.round(im.naturalHeight*s),cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);
+  const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));return{bytes:new Uint8Array(await b.arrayBuffer()),w,h}}
+function montaPdf(fotos){
+  const enc=new TextEncoder(),partes=[],offs=[];let len=0;
+  const put=x=>{const b=typeof x==='string'?enc.encode(x):x;partes.push(b);len+=b.length};
+  const obj=(id,...c)=>{offs[id]=len;put(id+' 0 obj\n');c.forEach(put);put('\nendobj\n')};
+  const n=fotos.length,kids=fotos.map((_,i)=>(3+i*3)+' 0 R').join(' ');
+  put('%PDF-1.4\n%âãÏÓ\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`);
+  fotos.forEach((f,i)=>{const pg=3+i*3,ct=pg+1,im=pg+2,land=f.w>f.h,PW=land?842:595,PH=land?595:842,M=18;
+    const s=Math.min((PW-2*M)/f.w,(PH-2*M)/f.h),dw=+(f.w*s).toFixed(2),dh=+(f.h*s).toFixed(2),x=+((PW-dw)/2).toFixed(2),y=+((PH-dh)/2).toFixed(2);
+    const cs=`q ${dw} 0 0 ${dh} ${x} ${y} cm /Im0 Do Q`;
+    obj(pg,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${ct} 0 R >>`);
+    obj(ct,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+    obj(im,`<< /Type /XObject /Subtype /Image /Width ${f.w} /Height ${f.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${f.bytes.length} >>\nstream\n`,f.bytes,'\nendstream')});
+  const total=3+n*3,xref=len;
+  put(`xref\n0 ${total}\n0000000000 65535 f \n`+offs.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join(''));
+  put(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(partes,{type:'application/pdf'})}
+const NOMES={fatura:'conta-de-luz',documento:'documento',empresa:'documentos-empresa'};
+async function preparar(cat){const out=[],fotos=[];
+  for(const it of itens[cat]){if(!it.url){out.push({cat,file:it.file});continue}
+    try{fotos.push(await paraJpeg(it.file))}catch(e){out.push({cat,file:it.file})}}   // se não der para converter (ex.: HEIC no Android), manda a foto original
+  if(fotos.length)out.unshift({cat,file:new File([montaPdf(fotos)],NOMES[cat]+'.pdf',{type:'application/pdf'})});
+  return out}
+
+// ---------- enviar ----------
 let enviando=false;
-$('form').onsubmit=async e=>{
-  e.preventDefault();if(enviando)return;
-  const faltas=[];const marca=(id,ok,txt)=>{$(id).classList.toggle('err',!ok);if(!ok)faltas.push(txt)};
-  const cel=$('cel').value.replace(/\D/g,''),email=$('email').value.trim();
-  marca('fNome',$('nome').value.trim().length>=3,tipo==='empresa'?'razão social':'nome');
-  marca('fCel',cel.length>=10&&cel.length<=11,'WhatsApp com DDD');
-  marca('fEmail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email),'e-mail');
-  marca('fUf',!!$('uf').value,'estado');marca('fDist',!!$('dist').value,'distribuidora');
-  document.querySelectorAll('.up').forEach(z=>{if(z.hidden)return;const ok=arqs[z.dataset.cat].length>=+z.dataset.min;z.classList.toggle('err',!ok);if(!ok)faltas.push(z.querySelector('b').textContent.toLowerCase())});
-  if(!$('lgpd').checked)faltas.push('autorização de uso dos dados');
+$('form').onsubmit=async e=>{e.preventDefault();if(enviando)return;
+  const faltas=[],cel=$('cel').value.replace(/\D/g,''),email=$('email').value.trim();
+  const sec=(id,ok,t)=>{$(id).classList.toggle('err',!ok);if(!ok)faltas.push(t)};
+  sec('sFatura',itens.fatura.length>0,'foto da conta de luz');
+  sec('sDoc',itens.documento.length>0,'foto do documento');
+  if(tipo==='empresa')sec('sEmp',itens.empresa.length>0,'documentos da empresa');
+  const fld=(id,ok,t)=>{$(id).classList.toggle('err',!ok);if(!ok)faltas.push(t)};
+  fld('fNome',$('nome').value.trim().length>=3,'nome');
+  fld('fCel',cel.length>=10&&cel.length<=11,'WhatsApp com DDD');
+  fld('fEmail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email),'e-mail');
+  if(!$('lgpd').checked)faltas.push('marcar a autorização');
   if(faltas.length){$('miss').textContent='Falta: '+faltas.join(', ')+'.';const el=document.querySelector('.err');el&&el.scrollIntoView({behavior:'smooth',block:'center'});return}
-
-  const lista=[];Object.keys(arqs).forEach(cat=>{const z=document.querySelector(`.up[data-cat=${cat}]`);if(!z.hidden)arqs[cat].forEach(file=>lista.push({cat,file}))});
-  const dados={origem:'site',canal:ORIG[origem]?origem:(origem?'outro':''),tipo,nome:$('nome').value.trim(),celular:'55'+cel,email,
-    uf:$('uf').value,distribuidora:$('dist').value,valor_conta:num($('valor').value)||null,rci:q.get('rci')==='1',consentimento:true};
-  enviando=true;$('send').disabled=true;$('send').textContent='Enviando…';$('prog').style.display='block';$('miss').textContent='';
+  enviando=true;$('send').disabled=true;$('miss').textContent='';$('prog').hidden=false;$('send').textContent='Preparando…';
   try{
-    await Portal.salvarCliente(dados,lista,(i,n)=>{$('send').textContent=`Enviando arquivo ${i} de ${n}…`;$('prog').firstChild.style.width=Math.round(i/(n+1)*100)+'%'});
-    $('prog').firstChild.style.width='100%';
-    $('dNome').textContent=dados.nome.split(' ')[0];
-    $('wa').href=zap(`Oi${nomeC?', '+nomeC.split(' ')[0]:''}! Acabei de enviar meus documentos pelo site para o desconto na conta de luz.\nNome: ${dados.nome}\nDistribuidora: ${dados.distribuidora} (${dados.uf})`);
-    $('form').style.display='none';$('done').style.display='block';scrollTo({top:0,behavior:'smooth'});
-  }catch(err){
-    console.error(err);
-    $('miss').innerHTML='';$('miss').append('Não consegui enviar agora. Confira a internet e tente de novo. Se continuar, ',Object.assign(document.createElement('a'),{href:zap('Oi! Tentei enviar meus documentos pelo site e deu erro. Posso mandar por aqui?'),target:'_blank',textContent:'fale comigo no WhatsApp'}),'.');
-  }finally{enviando=false;$('send').disabled=false;$('send').textContent='Enviar documentos';$('prog').style.display='none'}
+    const cats=['fatura','documento'].concat(tipo==='empresa'?['empresa']:[]);let lista=[];
+    for(const c of cats)lista=lista.concat(await preparar(c));
+    const grande=lista.find(x=>x.file.size>MAXPDF);if(grande)throw new Error('GRANDE');
+    const dados={origem:'site',canal:ORIG.includes(origem)?(origem==='grupo'?'gp':origem):(origem?'outro':''),tipo,nome:$('nome').value.trim(),celular:'55'+cel,email,
+      uf:$('uf').value,distribuidora:$('dist').value||null,valor_conta:num(q.get('valor'))||null,rci:q.get('rci')==='1',consentimento:true};
+    await Portal.salvarCliente(dados,lista,(i,n)=>{$('send').textContent=`Enviando ${i} de ${n}…`;$('prog').firstChild.style.width=Math.round(i/(n+1)*100)+'%'});
+    const pn=dados.nome.split(' ')[0];$('dNome').textContent=pn;$('dAss').href='/assinar?n='+encodeURIComponent(pn);
+    $('wa').href=zap(`Oi${nomeC?', '+nomeC.split(' ')[0]:''}! Acabei de enviar minha conta de luz e meu documento pelo site.\nNome: ${dados.nome}`);
+    $('form').hidden=true;$('done').hidden=false;scrollTo({top:0,behavior:'smooth'});
+  }catch(err){console.error(err);
+    $('miss').textContent='';$('miss').append(err.message==='GRANDE'?'Um dos arquivos ficou maior que 10 MB. Tente uma foto em vez do arquivo, ou ':'Não consegui enviar agora. Confira a internet e tente de novo. Se continuar, ',
+      Object.assign(document.createElement('a'),{href:zap('Oi! Tentei enviar minha conta de luz pelo site e deu erro. Posso mandar por aqui?'),target:'_blank',textContent:'me chame no WhatsApp'}),'.');
+  }finally{enviando=false;$('send').disabled=false;$('send').textContent='Enviar';$('prog').hidden=true}
 };
-$('outro').onclick=()=>{Object.keys(arqs).forEach(c=>arqs[c].length=0);document.querySelectorAll('.files').forEach(u=>u.innerHTML='');
-  ['nome'].forEach(id=>$(id).value='');$('lgpd').checked=false;$('done').style.display='none';$('form').style.display='block';scrollTo({top:0})};
 })();
 </script>
 </body>

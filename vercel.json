@@ -2,6 +2,6 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/valores", "destination": "/cadastro.html" },
-    { "source": "/:path((?!cadastro$|valores$|enviar$|painel$)[^.]+)", "destination": "/index.html" }
+    { "source": "/:path((?!cadastro$|valores$|enviar$|painel$|assinar$)[^.]+)", "destination": "/index.html" }
   ]
 }

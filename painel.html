@@ -26,7 +26,7 @@ header a,header button{color:#fff;background:rgba(255,255,255,.12);border:0;bord
 .btn.g{background:#25d366;color:#fff}
 .btn.r{background:#fff;color:var(--bad);border:1.5px solid #f1c9c5}
 .btn[disabled]{opacity:.55;cursor:wait}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:18px 0}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
 .kpi{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 8px 22px -18px rgba(13,59,58,.5)}
 .kpi b{display:block;font-size:24px;letter-spacing:-.02em}
@@ -104,6 +104,7 @@ dialog h2{margin:0 0 12px}
   <div class="kpis">
     <div class="kpi"><b id="kNovo">0</b><span>Para cadastrar na ELLO</span></div>
     <div class="kpi"><b id="kAnd">0</b><span>Em andamento na ELLO</span></div>
+    <div class="kpi"><b id="kAss">0</b><span>Assinaturas pendentes</span></div>
     <div class="kpi"><b id="kAprov">0</b><span>Aprovados</span></div>
     <div class="kpi hl"><b id="kReceber">R$ 0</b><span>Comissão a receber</span></div>
     <div class="kpi"><b id="kPago">R$ 0</b><span>Comissão recebida</span></div>
@@ -114,7 +115,8 @@ dialog h2{margin:0 0 12px}
       <li>Mande para o cliente o link <b id="hLink"></b>. Ele anexa a conta e o documento, e o cliente aparece aqui em <b>Documentos recebidos</b>.</li>
       <li>Cliente que mandou tudo pelo WhatsApp? Clique em <b>+ Cliente do WhatsApp</b> e anexe os arquivos que ele mandou.</li>
       <li>Abra o painel da ELLO, cadastre o cliente (use <b>Copiar dados</b> e baixe os arquivos aqui) e mude o status para <b>Enviado à ELLO</b>.</li>
-      <li>Acompanhe no painel da ELLO e atualize aqui: <b>Em análise</b> → <b>Aprovado</b>. No aprovado, a comissão está garantida e cai entre os dias 25 e 30 do mês seguinte.</li>
+      <li>Quando o painel da ELLO mostrar <b>Assinatura do contrato pendente</b>, mude aqui para <b>Assinatura pendente</b> e toque em <b>Cobrar assinatura</b>. O cliente recebe pelo WhatsApp a mensagem pronta e o passo a passo do Gov.br.</li>
+      <li>Quando o painel da ELLO mostrar <b>Aprovada</b>, mude aqui para <b>Aprovado</b>. A comissão está garantida e cai entre os dias 25 e 30 do mês seguinte.</li>
       <li>Depois de cadastrar na ELLO, clique em <b>Apagar documentos</b> (LGPD). Os dados do cliente continuam aqui.</li>
     </ol>
   </details>
@@ -168,7 +170,7 @@ dialog h2{margin:0 0 12px}
 const C=window.CONFIG||{},K=C.consultor||{},$=id=>document.getElementById(id);
 const CM=Object.assign({porKwh:0.30,tarifaMedia:1.00},C.comissao||{});
 const ST=Object.fromEntries(Portal.STATUS.map(s=>[s[0],{nome:s[1],dica:s[2]}]));
-const COR={novo:'#f5c84c',enviado:'#5b8def',analise:'#5b8def',pendencia:'#e07b00',aprovado:'#16794c',pago:'#0d3b3a',reprovado:'#b42318',cancelado:'#9aa9a7'};
+const COR={novo:'#f5c84c',enviado:'#5b8def',analise:'#5b8def',pendencia:'#e07b00',assinatura:'#8a4fd6',aprovado:'#16794c',pago:'#0d3b3a',reprovado:'#b42318',cancelado:'#9aa9a7'};
 const CANAL={site:'Site',gp:'Grupo WhatsApp',wa:'WhatsApp',st:'Status',ig:'Instagram',fb:'Facebook',tk:'TikTok',yt:'YouTube',gg:'Google',qr:'QR Code',cv:'Cartão',ind:'Indicação',rua:'Rua',outro:'Outro'};
 const CAT={fatura:'Conta de luz',documento:'Documento',empresa:'Empresa',outros:'Outro'};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -182,6 +184,19 @@ const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTi
 const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 
 let todos=[],filtro='todos';
+
+// mensagem pronta de WhatsApp para cada fase
+const SITE=(C.site&&!/sua-calculadora/.test(C.site)?C.site.replace(/\/+$/,''):location.origin);
+function msgFase(c){const p=String(c.nome||'').split(' ')[0],ass=SITE+'/assinar?n='+encodeURIComponent(p);
+  const M={
+    novo:['Avisar que recebi',`Oi, ${p}! Recebi sua conta de luz e seu documento. Já vou fazer o cadastro do seu desconto e te aviso de cada passo.`],
+    enviado:['Avisar andamento',`Oi, ${p}! Seu cadastro do desconto na conta de luz já foi enviado e está em análise. Assim que andar, te aviso por aqui.`],
+    analise:['Avisar andamento',`Oi, ${p}! Seu cadastro do desconto na conta de luz está em análise. Assim que andar, te aviso por aqui.`],
+    pendencia:['Pedir correção',`Oi, ${p}! Para terminar seu cadastro do desconto, preciso de uma coisa: ${c.obs||'(escreva aqui o que falta)'}. Pode me mandar por aqui?`],
+    assinatura:['Cobrar assinatura',`Oi, ${p}! Seu desconto está quase pronto 🎉\nChegou para você um link para assinar o contrato (veja no e-mail, no SMS ou no WhatsApp, e também no spam).\nÉ só abrir, entrar com sua conta Gov.br e assinar. Leva 2 minutos.\nPasso a passo: ${ass}`],
+    aprovado:['Avisar aprovação',`Oi, ${p}! Seu desconto na conta de luz foi aprovado ✅ Ele começa a aparecer nas próximas contas.\nConhece alguém que também paga conta de luz alta? Me indica: ${SITE}`],
+    pago:['WhatsApp',`Oi, ${p}! `],reprovado:['WhatsApp',`Oi, ${p}! `],cancelado:['WhatsApp',`Oi, ${p}! `]};
+  return M[c.status]||['WhatsApp',`Oi, ${p}! `]}
 
 // comissão: valor real digitado, ou estimativa (kWh × R$/kWh)
 const kwhDe=c=>num(c.kwh)||(num(c.valor_conta)?num(c.valor_conta)/CM.tarifaMedia:0);
@@ -206,15 +221,16 @@ async function carregar(){
   try{todos=await Portal.listar()||[];desenhar()}
   catch(e){if(!precisaLogin(e)){$('lista').innerHTML=`<div class="empty">Não consegui carregar os clientes: ${esc(e.message)}<br>Confira a configuração do Supabase (veja o README).</div>`}}
 }
-function grupo(s){return s==='novo'?'novo':['enviado','analise','pendencia'].includes(s)?'andamento':['aprovado','pago'].includes(s)?'aprovados':'encerrados'}
+function grupo(s){return s==='novo'?'novo':['enviado','analise','pendencia','assinatura'].includes(s)?'andamento':['aprovado','pago'].includes(s)?'aprovados':'encerrados'}
 function desenhar(){
   const n=s=>todos.filter(c=>c.status===s);
   $('kNovo').textContent=n('novo').length;
   $('kAnd').textContent=todos.filter(c=>grupo(c.status)==='andamento').length;
+  $('kAss').textContent=n('assinatura').length;
   $('kAprov').textContent=todos.filter(c=>grupo(c.status)==='aprovados').length;
   $('kReceber').textContent=brl0(n('aprovado').reduce((t,c)=>t+comissaoDe(c),0));
   $('kPago').textContent=brl0(n('pago').reduce((t,c)=>t+comissaoDe(c),0));
-  const F=[['todos','Todos',todos.length],['novo','Para cadastrar',n('novo').length],['andamento','Em andamento',$('kAnd').textContent],['aprovados','Aprovados',$('kAprov').textContent],['encerrados','Reprovados/cancelados',todos.filter(c=>grupo(c.status)==='encerrados').length]];
+  const F=[['todos','Todos',todos.length],['novo','Para cadastrar',n('novo').length],['assinatura','Assinatura pendente',n('assinatura').length],['andamento','Em andamento',$('kAnd').textContent],['aprovados','Aprovados',$('kAprov').textContent],['encerrados','Reprovados/cancelados',todos.filter(c=>grupo(c.status)==='encerrados').length]];
   $('chips').innerHTML=F.map(f=>`<button data-f="${f[0]}" aria-pressed="${filtro===f[0]}">${f[1]} (${f[2]})</button>`).join('');
   const b=$('busca').value.trim().toLowerCase(),bd=b.replace(/\D/g,'');
   const lista=todos.filter(c=>(filtro==='todos'||grupo(c.status)===filtro||c.status===filtro)&&(!b||[c.nome,c.email,c.distribuidora,c.uf].join(' ').toLowerCase().includes(b)||(bd.length>=3&&String(c.celular||'').includes(bd))));
@@ -225,7 +241,7 @@ function card(c){
   const opts=Portal.STATUS.map(x=>`<option value="${x[0]}"${x[0]===c.status?' selected':''}>${esc(x[1])}</option>`).join('');
   const docsH=docs.length?`<ul class="docs">${docs.map((d,i)=>`<li><span title="${esc(d.nome)}">${esc(CAT[d.cat]||d.cat)}: ${esc(d.nome)}</span><small>${d.tam?Math.max(1,Math.round(d.tam/1024))+' KB':''}</small><a data-a="abrir" data-i="${i}">abrir</a></li>`).join('')}</ul>`
     :`<p class="muted">${c.docs_apagados_em?'Documentos apagados em '+data(c.docs_apagados_em)+' (LGPD).':'Nenhum documento anexado.'}</p>`;
-  const velho=docs.length&&['enviado','analise','aprovado','pago'].includes(c.status)?`<div class="warn">Já está na ELLO: apague os documentos daqui (LGPD).</div>`:docs.length&&dias(c.criado_em)>30?`<div class="warn">Documentos guardados há ${dias(c.criado_em)} dias.</div>`:'';
+  const velho=docs.length&&['enviado','analise','assinatura','aprovado','pago'].includes(c.status)?`<div class="warn">Já está na ELLO: apague os documentos daqui (LGPD).</div>`:docs.length&&dias(c.criado_em)>30?`<div class="warn">Documentos guardados há ${dias(c.criado_em)} dias.</div>`:'';
   const prev=c.status==='aprovado'?`<div class="next">Pagamento previsto ${previsao(c)}</div>`:c.status==='pago'&&quando(c,'pago')?`<div class="next">Recebido em ${data(quando(c,'pago'))}</div>`:s.dica?`<div class="next">${esc(s.dica)}</div>`:'';
   const hist=(c.historico||[]).map(h=>`<li>${data(h.em)}: ${esc((ST[h.status]||{}).nome||h.status)}</li>`).join('');
   return `<article class="lead" data-id="${esc(c.id)}" style="border-left-color:${COR[c.status]||'#dfe8e6'}">
@@ -245,7 +261,7 @@ function card(c){
     </div>
   </div>
   <div class="acts">
-    ${c.celular?`<a class="btn g" target="_blank" rel="noopener" href="https://wa.me/${esc(String(c.celular).replace(/\D/g,''))}?text=${encodeURIComponent('Oi, '+String(c.nome).split(' ')[0]+'! ')}">WhatsApp</a>`:''}
+    ${c.celular?(m=>`<a class="btn g" target="_blank" rel="noopener" href="https://wa.me/${esc(String(c.celular).replace(/\D/g,''))}?text=${encodeURIComponent(m[1])}">${esc(m[0])}</a>`)(msgFase(c)):''}
     <button class="btn l" data-a="copiar">Copiar dados</button>
     <button class="btn l" data-a="anexar">+ Anexar documento</button>
     ${docs.length?'<button class="btn l" data-a="baixar">Baixar todos</button><button class="btn r" data-a="apagar">Apagar documentos</button>':''}
