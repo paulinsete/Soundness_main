@@ -14,7 +14,7 @@ São arquivos estáticos (HTML + JS), sem custo de hospedagem. O portal de docum
 | `painel.html` | **Seu painel** (`/painel`): clientes, status na ELLO, comissão a receber e recebida, planilha |
 | `portal.js` | Guarda clientes e arquivos (modo teste ou Supabase); não precisa editar |
 | `supabase.sql` | Cria o banco de dados e a pasta privada de documentos no Supabase |
-| `vercel.json` | Faz os links curtos (`/rj/gp`, `/rj/light/450/ind`) funcionarem na Vercel |
+| `vercel.json` / `netlify.toml` | Fazem os links curtos (`/rj/gp`, `/enviar`, `/painel`) funcionarem na Vercel ou na Netlify |
 | `GUIA.md` | **Plano completo:** comissões da ELLO, datas de pagamento, custos, comparação e passo a passo |
 
 ## 1. Configurar
@@ -35,6 +35,12 @@ Abra `config.js` e troque:
 4. Copie o endereço gerado (ex.: `https://seu-nome-energia.vercel.app`) e cole no campo `site` do `config.js`.
 
 Cada alteração enviada ao GitHub publica uma versão nova sozinha.
+
+**Prefere a Netlify?** Funciona igual: o arquivo `netlify.toml` já tem as regras dos links curtos.
+1. Crie uma conta em netlify.com usando o seu GitHub.
+2. Clique em **Add new site → Import an existing project → GitHub** e escolha este repositório.
+3. Deixe **Build command** vazio e **Publish directory** como `.` (ou em branco). Clique em **Deploy**.
+4. Copie o endereço gerado (ex.: `https://seu-nome.netlify.app`) e cole no campo `site` do `config.js`.
 
 ## 3. Links para divulgar
 

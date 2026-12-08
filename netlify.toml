@@ -1,0 +1,36 @@
+# Configuração para publicar na Netlify (o vercel.json faz o mesmo na Vercel)
+[build]
+  publish = "."
+
+# Páginas com endereço curto
+[[redirects]]
+  from = "/valores"
+  to = "/cadastro.html"
+  status = 200
+
+[[redirects]]
+  from = "/cadastro"
+  to = "/cadastro.html"
+  status = 200
+
+[[redirects]]
+  from = "/enviar"
+  to = "/enviar.html"
+  status = 200
+
+[[redirects]]
+  from = "/painel"
+  to = "/painel.html"
+  status = 200
+
+[[redirects]]
+  from = "/assinar"
+  to = "/assinar.html"
+  status = 200
+
+# Links do simulador (/rj/gp, /rj/enel/450, /mg/cemig2/2000/emp...).
+# Arquivos que existem (config.js, portal.js...) continuam sendo servidos normalmente.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
