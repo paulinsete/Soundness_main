@@ -11,7 +11,7 @@ window.CONFIG = {
   consultor: {
     nome: 'Seu Nome',                     // aparece no topo e na mensagem do WhatsApp
     titulo: 'Consultor ELLO',             // ex.: "Consultor ELLO e contador"
-    whatsapp: '5521900000000',            // DDI + DDD + número, só dígitos
+    whatsapp: '5521971429748',            // DDI + DDD + número, só dígitos
     instagram: 'seuinstagram',            // sem @ (deixe '' para esconder)
     codigoEllo: 'ELLO-000000',            // seu código de consultor (aparece no painel da ELLO)
   },
