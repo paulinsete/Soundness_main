@@ -16,6 +16,10 @@ window.CONFIG = {
     codigoEllo: 'ELLO-001244',            // seu código de consultor (aparece no painel da ELLO)
   },
 
+  // Nome da SUA empresa (o nome do seu CNPJ). Aparece na autorização de uso
+  // dos dados que o cliente marca antes de enviar os documentos (LGPD).
+  empresa: 'Conta de Luz Barata',
+
   // Nome da empresa usado nos textos ("Com ELLO", "Usina ELLO 1"...)
   marca: 'ELLO',
 

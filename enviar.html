@@ -161,7 +161,7 @@ const nomeC=K.nome&&K.nome!=='Seu Nome'?K.nome:'';
 const zap=t=>`https://wa.me/${String(K.whatsapp||'').replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
 
 if(Portal.modo==='teste')$('test').hidden=false;
-if(nomeC)$('lgpdTxt').textContent=`Autorizo ${nomeC} a usar estes dados e documentos somente para o cadastro do meu desconto.`;
+if(C.empresa)$('lgpdTxt').textContent=`Autorizo a empresa ${C.empresa} a usar estes dados e documentos somente para o cadastro do meu desconto.`;
 $('foot').innerHTML='Ficou com dúvida? <a target="_blank" rel="noopener" id="fWa">Me chame no WhatsApp</a>.';
 $('fWa').href=zap('Oi! Estou tentando enviar minha conta de luz pelo site e fiquei com uma dúvida.');
 

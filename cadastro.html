@@ -100,7 +100,7 @@ ol li{margin-bottom:8px}
       <div class="alert"><i>!</i><span>Separe as <b>3 últimas faturas de energia em PDF</b> (para a análise ficar nítida) e o documento de identidade. Você vai enviá-los no WhatsApp logo depois.</span></div>
       <div class="alert"><i>!</i><span>A assinatura do contrato é digital, pelo <b>Gov.br</b>. Deixe sua conta Gov.br ativa e com a senha em mãos.</span></div>
 
-      <label class="ck"><input type="checkbox" id="lgpd"> <span>Autorizo o uso destes dados somente para o cadastro do desconto e a análise de restituição.</span></label>
+      <label class="ck"><input type="checkbox" id="lgpd"> <span id="lgpdTxt">Autorizo o uso destes dados somente para o cadastro do desconto e a análise de restituição.</span></label>
       <button class="btn" id="send" type="submit" aria-disabled="true">Enviar pelo WhatsApp</button>
       <div class="miss" id="miss" role="status"></div>
     </form>
@@ -187,6 +187,7 @@ for(const id in chk){const f=$(id);f.querySelectorAll('input,select').forEach(el
   ['input','change'].forEach(ev=>el.addEventListener(ev,()=>{if(f.classList.contains('bad')&&chk[id]())f.classList.remove('bad');upd()}));
   if(el.type!=='radio')el.addEventListener('blur',()=>{if(el.value.trim())f.classList.toggle('bad',!chk[id]())})})}
 $('lgpd').addEventListener('change',upd);upd();
+if(C.empresa)$('lgpdTxt').textContent=`Autorizo a empresa ${C.empresa} a usar estes dados somente para o cadastro do desconto e a análise de restituição.`;
 
 function msg(){
   const L=(k,x)=>'*'+k+':* '+x,t=old();
