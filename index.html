@@ -393,7 +393,7 @@ try{const s=JSON.parse(localStorage.getItem('calc-luz-v1')||'null');if(s&&E[s.uf
 const save=()=>{try{localStorage.setItem('calc-luz-v1',JSON.stringify(st))}catch(e){}};
 
 // origem do contato (para saber qual canal trouxe o cliente)
-const ORIG={gp:'pelo grupo do WhatsApp',grupo:'pelo grupo do WhatsApp',wa:'pelo WhatsApp',whatsapp:'pelo WhatsApp',st:'pelo seu status do WhatsApp',status:'pelo seu status do WhatsApp',ig:'pelo seu Instagram',insta:'pelo seu Instagram',instagram:'pelo seu Instagram',ind:'por indicação',indicacao:'por indicação',cv:'pelo seu cartão de visita',cartao:'pelo seu cartão de visita',qr:'pelo QR Code',qrcode:'pelo QR Code',fb:'pelo Facebook',facebook:'pelo Facebook',gg:'pelo Google',google:'pelo Google',tk:'pelo TikTok',tiktok:'pelo TikTok',yt:'pelo YouTube',youtube:'pelo YouTube'};
+const ORIG={ad:'pelo anúncio',anuncio:'pelo anúncio',gp:'pelo grupo do WhatsApp',grupo:'pelo grupo do WhatsApp',wa:'pelo WhatsApp',whatsapp:'pelo WhatsApp',st:'pelo seu status do WhatsApp',status:'pelo seu status do WhatsApp',ig:'pelo seu Instagram',insta:'pelo seu Instagram',instagram:'pelo seu Instagram',ind:'por indicação',indicacao:'por indicação',cv:'pelo seu cartão de visita',cartao:'pelo seu cartão de visita',qr:'pelo QR Code',qrcode:'pelo QR Code',fb:'pelo Facebook',facebook:'pelo Facebook',gg:'pelo Google',google:'pelo Google',tk:'pelo TikTok',tiktok:'pelo TikTok',yt:'pelo YouTube',youtube:'pelo YouTube'};
 
 // Links curtos: /rj/gp · /rj/light/450 · /rj/light/2000/emp/ind · ?uf=RJ&dist=light&valor=450&perfil=empresa&origem=ig
 const Q=new URLSearchParams(location.search);

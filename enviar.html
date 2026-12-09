@@ -155,7 +155,7 @@ header p{opacity:.92;margin:0}
 const C=window.CONFIG||{},K=C.consultor||{},$=id=>document.getElementById(id),q=new URLSearchParams(location.search);
 const MAXPDF=10*1024*1024,MAXITENS=6;
 const num=s=>{s=String(s||'').replace(/[^\d,.]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)||0};
-const ORIG=['gp','grupo','wa','st','ig','fb','tk','yt','gg','qr','cv','ind'];
+const ORIG=['ad','gp','grupo','wa','st','ig','fb','tk','yt','gg','qr','cv','ind'];
 const origem=(q.get('o')||sessionStorage.getItem('calc-origem')||'').toLowerCase().slice(0,20);
 const nomeC=K.nome&&K.nome!=='Seu Nome'?K.nome:'';
 const zap=t=>`https://wa.me/${String(K.whatsapp||'').replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;

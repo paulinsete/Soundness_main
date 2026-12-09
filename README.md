@@ -48,6 +48,7 @@ O final do link diz de onde o cliente veio. Esse canal aparece na mensagem que c
 
 | Link | Uso |
 |---|---|
+| `/rj/ad` | **Anúncio pago** (Instagram/Facebook): no painel o cliente aparece como "Anúncio pago". Textos e artes em `CRIATIVOS.md` e `criativos/` |
 | `/rj/gp` | Grupos de WhatsApp |
 | `/rj/st` | Status do WhatsApp |
 | `/rj/ig` | Bio e stories do Instagram |

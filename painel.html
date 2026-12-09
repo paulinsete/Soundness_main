@@ -171,7 +171,7 @@ const C=window.CONFIG||{},K=C.consultor||{},$=id=>document.getElementById(id);
 const CM=Object.assign({valorKwh:0.75,percentual:20,percentualMax:40,tarifaMedia:1.20},C.comissao||{});
 const ST=Object.fromEntries(Portal.STATUS.map(s=>[s[0],{nome:s[1],dica:s[2]}]));
 const COR={novo:'#f5c84c',enviado:'#5b8def',analise:'#5b8def',pendencia:'#e07b00',assinatura:'#8a4fd6',aprovado:'#16794c',pago:'#0d3b3a',reprovado:'#b42318',cancelado:'#9aa9a7'};
-const CANAL={site:'Site',gp:'Grupo WhatsApp',wa:'WhatsApp',st:'Status',ig:'Instagram',fb:'Facebook',tk:'TikTok',yt:'YouTube',gg:'Google',qr:'QR Code',cv:'Cartão',ind:'Indicação',rua:'Rua',outro:'Outro'};
+const CANAL={ad:'Anúncio pago',site:'Site',gp:'Grupo WhatsApp',wa:'WhatsApp',st:'Status',ig:'Instagram',fb:'Facebook',tk:'TikTok',yt:'YouTube',gg:'Google',qr:'QR Code',cv:'Cartão',ind:'Indicação',rua:'Rua',outro:'Outro'};
 const CAT={fatura:'Conta de luz',documento:'Documento',empresa:'Empresa',outros:'Outro'};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});

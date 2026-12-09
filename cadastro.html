@@ -141,7 +141,7 @@ ol li{margin-bottom:8px}
 (()=>{
 const C=window.CONFIG,$=id=>document.getElementById(id);
 const WA=String(C.consultor.whatsapp||'').replace(/\D/g,''),NOME=C.consultor.nome||'',PN=NOME.split(' ')[0];
-const ORIG={gp:'pelo grupo do WhatsApp',grupo:'pelo grupo do WhatsApp',wa:'pelo WhatsApp',whatsapp:'pelo WhatsApp',st:'pelo seu status do WhatsApp',status:'pelo seu status do WhatsApp',ig:'pelo seu Instagram',insta:'pelo seu Instagram',instagram:'pelo seu Instagram',ind:'por indicação',indicacao:'por indicação',cv:'pelo seu cartão de visita',cartao:'pelo seu cartão de visita',qr:'pelo QR Code',qrcode:'pelo QR Code',fb:'pelo Facebook',facebook:'pelo Facebook',gg:'pelo Google',google:'pelo Google',tk:'pelo TikTok',tiktok:'pelo TikTok',yt:'pelo YouTube',youtube:'pelo YouTube'};
+const ORIG={ad:'pelo anúncio',anuncio:'pelo anúncio',gp:'pelo grupo do WhatsApp',grupo:'pelo grupo do WhatsApp',wa:'pelo WhatsApp',whatsapp:'pelo WhatsApp',st:'pelo seu status do WhatsApp',status:'pelo seu status do WhatsApp',ig:'pelo seu Instagram',insta:'pelo seu Instagram',instagram:'pelo seu Instagram',ind:'por indicação',indicacao:'por indicação',cv:'pelo seu cartão de visita',cartao:'pelo seu cartão de visita',qr:'pelo QR Code',qrcode:'pelo QR Code',fb:'pelo Facebook',facebook:'pelo Facebook',gg:'pelo Google',google:'pelo Google',tk:'pelo TikTok',tiktok:'pelo TikTok',yt:'pelo YouTube',youtube:'pelo YouTube'};
 const q=new URLSearchParams(location.search);
 let oc=(q.get('o')||q.get('origem')||'').toLowerCase();
 if(!ORIG[oc]){try{oc=sessionStorage.getItem('calc-origem')||''}catch(e){oc=''}}
